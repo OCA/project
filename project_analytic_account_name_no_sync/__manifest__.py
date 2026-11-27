@@ -2,9 +2,9 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl-3.0)
 
 {
-    "name": "Project Prevent Analytic Rename",
-    "summary": "Prevent renaming analytic name when changing project name",
-    "version": "18.0.1.0.0",
+    "name": "Project Analytic Account Name: No Sync",
+    "summary": "Keep analytic account names unchanged when projects are renamed",
+    "version": "20.0.1.0.0",
     "development_status": "Alpha",
     "category": "Productivity",
     "website": "https://github.com/OCA/project",

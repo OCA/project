@@ -1,3 +1,6 @@
-This module was developed because sometimes, we don't want to sync project name with analytic account name.
+By default, Odoo renames an analytic account when its only linked project is
+renamed. It does not do this when the same account is shared by several
+projects.
 
-It will be useful for you if your Financial and Project departments wants to have separate names for projects and Analytic Accounts.
+This can be inconvenient when project and accounting teams use different naming
+conventions.

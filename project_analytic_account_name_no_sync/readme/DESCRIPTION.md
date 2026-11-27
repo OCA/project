@@ -1,2 +1,5 @@
-This module extends the functionality of Project to support having separate names
-for Projects and Analytic Accounts and to allow you to manage them independently.
+This module keeps the analytic account name unchanged when its project is
+renamed.
+
+It applies to all projects, requires no configuration, and users can still
+rename the analytic account directly.
