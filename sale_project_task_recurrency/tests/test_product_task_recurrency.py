@@ -4,7 +4,7 @@
 
 from freezegun import freeze_time
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.tests import new_test_user
 from odoo.tests.common import users
 from odoo.tools import mute_logger
@@ -13,6 +13,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestProductTaskRecurrency(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -1219,12 +1221,10 @@ class TestProductTaskRecurrency(BaseCommon):
                 "service_tracking": "task_global_project",
                 "recurring_task": True,
                 "attribute_line_ids": [
-                    (
-                        0,
-                        0,
+                    Command.create(
                         {
                             "attribute_id": attribute.id,
-                            "value_ids": [(6, 0, [val1.id, val2.id])],
+                            "value_ids": [Command.set([val1.id, val2.id])],
                         },
                     )
                 ],
@@ -1283,3 +1283,27 @@ class TestProductTaskRecurrency(BaseCommon):
         product.service_tracking = "task_global_project"
         product._onchange_service_tracking()
         self.assertFalse(product.recurring_task)
+
+    @freeze_time("2024-11-15")
+    def test_task_recurrency_with_template(self):
+        """Check task recurrence when using a task template."""
+        template = self.Task.sudo().create(
+            {"name": "Task template", "is_template": True}
+        )
+        self.service_task_recurrency.task_template_id = template
+        self.sale_order.action_confirm()
+        task = self.sol_task_recurrency.task_id
+        self.assertNotEqual(task, template)
+        self.assertFalse(task.is_template)
+        self.assertTrue(task.recurring_task)
+        self.assertEqual(
+            task.date_deadline.date(), fields.Date.from_string("2024-11-15")
+        )
+        self.assertEqual(task.recurring_count, 1)
+        task.state = "1_done"
+        task.invalidate_recordset(["recurring_count"])
+        self.assertEqual(task.recurring_count, 2)
+        last_task = self._get_last_task(task)
+        self.assertEqual(
+            last_task.date_deadline.date(), fields.Date.from_string("2024-11-16")
+        )

@@ -1,8 +1,7 @@
 # Copyright 2024 Tecnativa - Carlos López
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
-from datetime import datetime
+from datetime import timezone
 
-import pytz
 from dateutil.relativedelta import relativedelta
 
 from odoo import fields, models
@@ -18,8 +17,7 @@ MONTH_NB_TASK_MAPPING = {
 class SaleOrderLine(models.Model):
     _inherit = "sale.order.line"
 
-    def _timesheet_create_task_prepare_values(self, project):
-        values = super()._timesheet_create_task_prepare_values(project)
+    def _prepare_task_recurrent_values(self):
         if self.product_id.recurring_task:
             repeat_type = (
                 "until"
@@ -37,22 +35,31 @@ class SaleOrderLine(models.Model):
             elif self.product_id.task_repeat_unit == "semester":
                 repeat_interval *= 6
             date_deadline = self._get_task_date_deadline()
-            values.update(
-                {
-                    "repeat_interval": repeat_interval,
-                    "repeat_unit": repeat_unit,
-                    "repeat_type": repeat_type,
-                    "recurring_task": True,
-                    "date_deadline": date_deadline,
-                    "repeat_until": self._get_task_repeat_until(date_deadline),
-                }
-            )
+            return {
+                "repeat_interval": repeat_interval,
+                "repeat_unit": repeat_unit,
+                "repeat_type": repeat_type,
+                "recurring_task": True,
+                "date_deadline": date_deadline,
+                "repeat_until": self._get_task_repeat_until(date_deadline),
+            }
+        else:
+            return {}
+
+    def _timesheet_create_task_prepare_values(self, project):
+        values = super()._timesheet_create_task_prepare_values(project)
+        values.update(self._prepare_task_recurrent_values())
+        return values
+
+    def _prepare_task_template_vals(self, template, project):
+        values = super()._prepare_task_template_vals(template, project)
+        values.update(self._prepare_task_recurrent_values())
         return values
 
     def _get_task_date_deadline(self):
         self.ensure_one()
         product = self.product_id
-        date_now = fields.Datetime.context_timestamp(self, datetime.now())
+        date_now = fields.Datetime.context_timestamp(self, fields.Datetime.now())
         task_start_date_method = product.task_start_date_method
         # Initial deadline based on current date and time
         date_deadline = date_now.replace(hour=12, minute=0, second=0)
@@ -99,7 +106,7 @@ class SaleOrderLine(models.Model):
                 )
                 if is_end:
                     date_deadline += relativedelta(day=31)
-        return date_deadline.astimezone(pytz.UTC).replace(tzinfo=None)
+        return date_deadline.astimezone(timezone.utc).replace(tzinfo=None)
 
     def _get_task_repeat_until(self, date_start):
         self.ensure_one()
