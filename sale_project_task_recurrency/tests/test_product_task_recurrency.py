@@ -4,7 +4,7 @@
 
 from freezegun import freeze_time
 
-from odoo import fields
+from odoo import Command, fields
 from odoo.tests import new_test_user
 from odoo.tests.common import users
 from odoo.tools import mute_logger
@@ -13,6 +13,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestProductTaskRecurrency(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -1219,12 +1221,10 @@ class TestProductTaskRecurrency(BaseCommon):
                 "service_tracking": "task_global_project",
                 "recurring_task": True,
                 "attribute_line_ids": [
-                    (
-                        0,
-                        0,
+                    Command.create(
                         {
                             "attribute_id": attribute.id,
-                            "value_ids": [(6, 0, [val1.id, val2.id])],
+                            "value_ids": [Command.set([val1.id, val2.id])],
                         },
                     )
                 ],
