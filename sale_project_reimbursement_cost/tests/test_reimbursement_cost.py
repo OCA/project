@@ -111,9 +111,11 @@ class TestReimbursementCost(AccountTestInvoicingCommon):
         self.assertEqual(len(self.sale_order.order_line), 4)
         reimbursement_line = self.sale_order.order_line.filtered("is_expense")
         reimbursement_provision_line = self.sale_order.order_line.filtered(
-            lambda line: line.product_id == self.service_provision
-            and not line.is_expense
-            and line.product_uom_qty < 0
+            lambda line: (
+                line.product_id == self.service_provision
+                and not line.is_expense
+                and line.product_uom_qty < 0
+            )
         )
         self.assertEqual(len(reimbursement_provision_line), 1)
         self.assertEqual(reimbursement_line.untaxed_amount_to_invoice, 400)
@@ -148,9 +150,11 @@ class TestReimbursementCost(AccountTestInvoicingCommon):
         self.assertEqual(len(self.sale_order.order_line), 6)
         reimbursement_line = self.sale_order.order_line.filtered("is_expense")
         reimbursement_provision_line = self.sale_order.order_line.filtered(
-            lambda line: line.product_id == self.service_provision
-            and not line.is_expense
-            and line.product_uom_qty < 0
+            lambda line: (
+                line.product_id == self.service_provision
+                and not line.is_expense
+                and line.product_uom_qty < 0
+            )
         )
         self.assertEqual(len(reimbursement_provision_line), 2)
         self.assertEqual(len(reimbursement_line), 2)
@@ -196,9 +200,11 @@ class TestReimbursementCost(AccountTestInvoicingCommon):
         self.assertEqual(len(self.sale_order.order_line), 7)
         reimbursement_line = self.sale_order.order_line.filtered("is_expense")
         reimbursement_provision_line = self.sale_order.order_line.filtered(
-            lambda line: line.product_id == self.service_provision
-            and not line.is_expense
-            and line.product_uom_qty < 0
+            lambda line: (
+                line.product_id == self.service_provision
+                and not line.is_expense
+                and line.product_uom_qty < 0
+            )
         )
         self.assertEqual(len(reimbursement_provision_line), 2)
         self.assertEqual(len(reimbursement_line), 3)
