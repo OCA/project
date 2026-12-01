@@ -9,7 +9,6 @@ class CrmLead(models.Model):
 
     project_id = fields.Many2one(
         comodel_name="project.project",
-        string="Project",
         index=True,
     )
     is_postsale = fields.Boolean(

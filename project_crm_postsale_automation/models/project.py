@@ -13,7 +13,10 @@ from odoo.tools.misc import format_date
 class Project(models.Model):
     _inherit = "project.project"
 
-    postsale_active = fields.Boolean(string="Activate Post-sale", tracking=True)
+    postsale_active = fields.Boolean(
+        string="Activate Post-sale",
+        tracking=True,
+    )
     postsale_user_id = fields.Many2one(
         comodel_name="res.users",
         string="Post-sale Responsible",
@@ -28,9 +31,12 @@ class Project(models.Model):
         help="Customer assigned to the generated leads. Defaults "
         "to the project customer.",
     )
-    postsale_interval = fields.Integer(string="Interval", default=1)
+    postsale_interval = fields.Integer(
+        string="Interval",
+        default=1,
+    )
     postsale_rule = fields.Selection(
-        [
+        selection=[
             ("days", "Days"),
             ("weeks", "Weeks"),
             ("months", "Months"),
@@ -63,11 +69,16 @@ class Project(models.Model):
         help="Internal notes or description that will propagate directly "
         "into the generated CRM Lead description.",
     )
-    postsale_last_date = fields.Date(string="Last Generation Date")
-    postsale_next_date = fields.Date(string="Next Generation Date")
+    postsale_last_date = fields.Date(
+        string="Last Generation Date",
+    )
+    postsale_next_date = fields.Date(
+        string="Next Generation Date",
+    )
 
     postsale_next_executions = fields.Html(
-        string="Next Executions Preview", compute="_compute_postsale_next_executions"
+        string="Next Executions Preview",
+        compute="_compute_postsale_next_executions",
     )
     postsale_lead_count = fields.Integer(
         compute="_compute_postsale_lead_count", string="Post-sale Leads"

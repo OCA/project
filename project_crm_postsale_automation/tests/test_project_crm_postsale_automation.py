@@ -18,10 +18,12 @@ class TestProjectCrmPostsaleAutomation(TransactionCase):
                 "name": "Post-sale Responsible User",
                 "login": "postsale_user",
                 "email": "postsale@example.com",
-                "groups_id": [(4, cls.env.ref("sales_team.group_sale_salesman").id)],
+                "group_ids": [(4, cls.env.ref("sales_team.group_sale_salesman").id)],
             }
         )
-        cls.sales_user.write({"sale_team_id": cls.sales_team.id})
+        cls.env["crm.team.member"].create(
+            {"crm_team_id": cls.sales_team.id, "user_id": cls.sales_user.id}
+        )
         cls.partner = cls.env["res.partner"].create(
             {"name": "Test Customer", "email": "customer@example.com"}
         )
