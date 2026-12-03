@@ -6,3 +6,5 @@
 - Tharathip Chaweewongphan \<<tharathipc@ecosoft.co.th>\>
 - [Heliconia Solutions Pvt. Ltd.](https://www.heliconia.io)
   - Bhavesh Heliconia
+- [Noviat](https://www.noviat.com/)
+  - Jérémy Didderen
