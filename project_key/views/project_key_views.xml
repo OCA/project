@@ -60,7 +60,7 @@
     <record id="view_task_tree2_extend_with_key" model="ir.ui.view">
         <field name="name">project.task.list</field>
         <field name="model">project.task</field>
-        <field name="inherit_id" ref="project.view_task_tree2" />
+        <field name="inherit_id" ref="project.project_task_view_tree_main_base" />
         <field eval="2" name="priority" />
         <field name="arch" type="xml">
             <field name="name" position="before">
@@ -71,7 +71,7 @@
     <record id="view_task_search_key" model="ir.ui.view">
         <field name="name">project.task.search.key</field>
         <field name="model">project.task</field>
-        <field name="inherit_id" ref="project.view_task_search_form" />
+        <field name="inherit_id" ref="project.view_task_search_form_base" />
         <field name="arch" type="xml">
             <field name="name" position="attributes">
                 <attribute
@@ -106,4 +106,57 @@
             </div>
         </field>
     </record>
+    <record id="view_task_card_key_project_sharing" model="ir.ui.view">
+        <field name="name">project.sharing.project.task.card.key</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_sharing_project_task_view_card" />
+        <field name="arch" type="xml">
+            <templates position="before">
+                <field name="key" />
+            </templates>
+            <xpath expr="//t[@t-name='card']//field[@name='name']" position="before">
+                <span
+                    t-if="record.key.raw_value"
+                    class="badge text-bg-secondary me-1"
+                    t-out="record.key.raw_value"
+                />
+            </xpath>
+        </field>
+    </record>
+    <record id="view_task_form_key_project_sharing" model="ir.ui.view">
+        <field name="name">project.sharing.project.task.form.key</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.project_sharing_project_task_view_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//h1//field[@name='name']" position="before">
+                <field name="key" readonly="1" nolabel="1" class="oe_inline" />
+                <span class="oe_inline"> : </span>
+            </xpath>
+        </field>
+    </record>
+    <template
+        id="portal_tasks_list_key"
+        name="Project Key: portal tasks list"
+        inherit_id="project.portal_tasks_list"
+    >
+        <xpath
+            expr="//t[@t-foreach='tasks']//td[hasclass('text-wrap')]/a"
+            position="before"
+        >
+            <span t-if="task.key" class="badge text-bg-light me-1" t-out="task.key" />
+        </xpath>
+    </template>
+    <template
+        id="portal_my_task_key"
+        name="Project Key: portal task page"
+        inherit_id="project.portal_my_task"
+    >
+        <xpath expr="//h3/span[@t-field='task.name']" position="before">
+            <span
+                t-if="task.key"
+                class="badge text-bg-secondary me-2"
+                t-out="task.key"
+            />
+        </xpath>
+    </template>
 </odoo>
