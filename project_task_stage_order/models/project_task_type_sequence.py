@@ -34,10 +34,14 @@ class ProjectTaskTypeSequence(models.Model):
             return super().unlink()
         project_ids = self.project_id.ids
         stage_ids = self.stage_id.ids
-        task_counts = self.env["project.task"]._read_group(
-            [("project_id", "in", project_ids), ("stage_id", "in", stage_ids)],
-            ["project_id", "stage_id"],
-            ["__count"],
+        task_counts = (
+            self.env["project.task"]
+            .with_context(active_test=False)
+            ._read_group(
+                [("project_id", "in", project_ids), ("stage_id", "in", stage_ids)],
+                ["project_id", "stage_id"],
+                ["__count"],
+            )
         )
         counts_by_pair = {
             (project.id, stage.id): count for project, stage, count in task_counts
@@ -56,7 +60,7 @@ class ProjectTaskTypeSequence(models.Model):
                     )
                 )
         projects_by_stage = {}
-        for row in self:
+        for row in self.with_context(active_test=False):
             projects_by_stage.setdefault(row.stage_id, self.env["project.project"])
             projects_by_stage[row.stage_id] |= row.project_id
         result = super().unlink()
