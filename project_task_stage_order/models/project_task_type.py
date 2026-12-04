@@ -17,8 +17,10 @@ class ProjectTaskType(models.Model):
     def _sync_task_stage_order(self):
         if not self._is_order_feature_enabled():
             return
-        Sequence = self.env["project.task.type.sequence"]
-        for stage in self:
+        Sequence = self.env["project.task.type.sequence"].with_context(
+            active_test=False
+        )
+        for stage in self.with_context(active_test=False):
             existing_rows = Sequence.search([("stage_id", "=", stage.id)])
             linked_project_ids = stage.project_ids.ids
             values_to_create = [
@@ -159,8 +161,10 @@ class ProjectTaskType(models.Model):
                 stage.project_ids = [(3, project_id)]
             else:
                 stages_to_fully_delete |= stage
-        task_count = self.env["project.task"].search_count(
-            [("stage_id", "in", stages_to_fully_delete.ids)]
+        task_count = (
+            self.env["project.task"]
+            .with_context(active_test=False)
+            .search_count([("stage_id", "in", stages_to_fully_delete.ids)])
         )
         if task_count:
             stages_to_fully_delete.write({"active": False})

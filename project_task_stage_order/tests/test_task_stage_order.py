@@ -100,6 +100,69 @@ class TestTaskStageOrder(TestTaskStageOrderCommon):
         self.assertTrue(stage_only.exists())
         self.assertFalse(stage_only.active)
 
+    def test_stage_unlink_archives_when_only_archived_tasks_exist(self):
+        project_only = self._create_project(name="Test Project Archived Task")
+        stage_only = self._create_stage(
+            name="Test Stage Archived Task",
+            project_ids=[(6, 0, [project_only.id])],
+        )
+        self.Task.create(
+            {
+                "name": "Test Task",
+                "project_id": project_only.id,
+                "stage_id": stage_only.id,
+                "active": False,
+            }
+        )
+        stage_only.with_context(default_project_id=project_only.id).unlink()
+        self.assertTrue(stage_only.exists())
+        self.assertFalse(stage_only.active)
+
+    def test_unlink_blocked_when_only_archived_tasks_exist(self):
+        self.Task.create(
+            {
+                "name": "Test Task",
+                "project_id": self.project_a.id,
+                "stage_id": self.stage_new.id,
+                "active": False,
+            }
+        )
+        row = self._sequence_for(self.project_a, self.stage_new)
+        with self.assertRaises(UserError):
+            row.unlink()
+
+    def test_set_values_keeps_stage_of_archived_project(self):
+        project_archived = self._create_project(name="Test Project Archived")
+        stage_archived = self._create_stage(
+            name="Test Stage Archived Project",
+            project_ids=[(6, 0, [project_archived.id])],
+        )
+        self.Task.create(
+            {
+                "name": "Test Task",
+                "project_id": project_archived.id,
+                "stage_id": stage_archived.id,
+            }
+        )
+        project_archived.action_archive()
+        settings = self.env["res.config.settings"].create(
+            {"task_stage_order_enabled": True}
+        )
+        settings.set_values()
+        self.assertTrue(stage_archived.exists())
+        self.assertIn(
+            project_archived,
+            stage_archived.with_context(active_test=False).project_ids,
+        )
+        self.assertTrue(
+            self.Sequence.search(
+                [
+                    ("project_id", "=", project_archived.id),
+                    ("stage_id", "=", stage_archived.id),
+                ]
+            )
+        )
+
     def test_removing_project_from_stage_cleans_up_sequence_row(self):
         self.stage_new.write({"project_ids": [(3, self.project_b.id)]})
         row_b = self._sequence_for(self.project_b, self.stage_new)
