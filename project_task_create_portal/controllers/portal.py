@@ -91,7 +91,11 @@ class ProjectCustomerNewPortal(ProjectCustomerPortal):
             if not error:
                 values = self._prepare_task_values(post)
                 values["project_id"] = project.id
-                task = request.env["project.task"].create(values)
+                task = (
+                    request.env["project.task"]
+                    .with_context(project_task_create_portal=True)
+                    .create(values)
+                )
                 return request.redirect(f"/my/projects/{project_id}/task/{task.id}")
             values.update({"error": error, "error_message": error_message, **post})
         values.update({"page_name": "task_creation", "button": _("Create")})
@@ -132,7 +136,9 @@ class ProjectCustomerNewPortal(ProjectCustomerPortal):
         if post and request.httprequest.method == "POST":
             error, error_message = self._validate_task_fields(post)
             if not error:
-                task.write(self._prepare_task_values(post))
+                task.with_context(project_task_create_portal=True).write(
+                    self._prepare_task_values(post)
+                )
                 return request.redirect(f"/my/projects/{project_id}/task/{task_id}")
             values.update({"error": error, "error_message": error_message, **post})
         values.update({"page_name": "task_edit"})

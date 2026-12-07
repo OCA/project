@@ -250,6 +250,7 @@ class TestPortalController(TestProjectPortalCommon, HttpCaseWithUserPortal):
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -271,6 +272,7 @@ class TestPortalController(TestProjectPortalCommon, HttpCaseWithUserPortal):
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -308,6 +310,7 @@ class TestPortalController(TestProjectPortalCommon, HttpCaseWithUserPortal):
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -347,6 +350,7 @@ class TestPortalController(TestProjectPortalCommon, HttpCaseWithUserPortal):
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",

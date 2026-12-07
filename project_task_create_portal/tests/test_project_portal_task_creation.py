@@ -1,6 +1,7 @@
 # Copyright 2024 Odoo Community Association (OCA)
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
+from odoo import Command
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged
 
@@ -86,6 +87,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -108,7 +110,9 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
 
         # Try to create task as portal user
         with self.assertRaises(AccessError):
-            self.env["project.task"].with_user(self.user_portal).create(
+            self.env["project.task"].with_user(self.user_portal).with_context(
+                project_task_create_portal=True
+            ).create(
                 {
                     "name": "Portal Task",
                     "description": "Task created by portal user",
@@ -122,6 +126,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -132,7 +137,9 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         )
 
         # Edit task as portal user
-        task.with_user(self.user_portal).write(
+        task.with_user(self.user_portal).with_context(
+            project_task_create_portal=True
+        ).write(
             {
                 "name": "Updated Portal Task",
                 "description": "Updated description",
@@ -148,6 +155,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -163,7 +171,9 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
             ("user_ids", [(6, 0, [self.env.ref("base.user_admin").id])]),
         ):
             with self.subTest(field_name=field_name), self.assertRaises(AccessError):
-                task.with_user(self.user_portal).write({field_name: value})
+                task.with_user(self.user_portal).with_context(
+                    project_task_create_portal=True
+                ).write({field_name: value})
 
     def test_task_portal_record_rule_rejects_other_users_task(self):
         """Test the portal record rule restricts writes to tasks owned by the user."""
@@ -185,6 +195,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Internal Task",
@@ -198,7 +209,9 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
 
         # Try to edit task as portal user
         with self.assertRaises(AccessError):
-            task.with_user(self.user_portal).write(
+            task.with_user(self.user_portal).with_context(
+                project_task_create_portal=True
+            ).write(
                 {
                     "name": "Hacked Task",
                 }
@@ -210,6 +223,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -224,7 +238,9 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
 
         # Try to edit task as portal user
         with self.assertRaises(AccessError):
-            task.with_user(self.user_portal).write(
+            task.with_user(self.user_portal).with_context(
+                project_task_create_portal=True
+            ).write(
                 {
                     "name": "Updated Task",
                 }
@@ -248,6 +264,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -266,6 +283,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -287,6 +305,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -325,6 +344,7 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         task = (
             self.env["project.task"]
             .with_user(self.user_portal)
+            .with_context(project_task_create_portal=True)
             .create(
                 {
                     "name": "Portal Task",
@@ -353,3 +373,49 @@ class TestProjectPortalTaskCreation(TestProjectPortalCommon, HttpCaseWithUserPor
         # Check that user_ids is preserved
         self.assertTrue(task.user_ids)
         self.assertIn(admin_user, task.user_ids)
+
+    def test_collaborator_can_change_stage(self):
+        """Collaborators can change a task stage outside this module's flow.
+
+        Covers the core project sharing case
+        ``test_portal_user_can_change_stage_with_rating``.
+        """
+        self.project.write(
+            {
+                "collaborator_ids": [
+                    Command.create({"partner_id": self.user_portal.partner_id.id}),
+                ],
+            }
+        )
+        task = self.env["project.task"].create(
+            {
+                "name": "Shared Task",
+                "project_id": self.project.id,
+                "stage_id": self.stage_backlog.id,
+            }
+        )
+
+        task.with_user(self.user_portal).write({"stage_id": self.stage_in_progress.id})
+
+        self.assertEqual(task.stage_id, self.stage_in_progress)
+
+    def test_collaborator_can_create_task_without_portal_stage(self):
+        """Collaborators can create tasks in a shared project without a portal stage."""
+        self.project.write(
+            {
+                "portal_stage_id": False,
+                "collaborator_ids": [
+                    Command.create({"partner_id": self.user_portal.partner_id.id}),
+                ],
+            }
+        )
+
+        task = (
+            self.env["project.task"]
+            .with_user(self.user_portal)
+            .with_context(default_project_id=self.project.id)
+            .create({"name": "Collaborator Task"})
+        )
+
+        self.assertEqual(task.name, "Collaborator Task")
+        self.assertEqual(task.project_id, self.project)

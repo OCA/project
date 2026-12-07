@@ -45,10 +45,27 @@ class ProjectTask(models.Model):
             return False
         return True
 
+    def _restrict_portal_task_flow(self):
+        """Apply this module's portal checks only on its own create/edit flow."""
+        return (
+            self.env.context.get("project_task_create_portal")
+            and self.env.user.has_group("base.group_portal")
+            and not self.env.su
+        )
+
     @api.model_create_multi
     def create(self, vals_list):
         """Override create to handle portal user restrictions."""
-        if self.env.su or not self.env.user.has_group("base.group_portal"):
+        if not self._restrict_portal_task_flow():
+            if self.env.user.has_group("base.group_portal") and not self.env.su:
+                self.check_access_rights("create")
+                for vals in vals_list:
+                    self._ensure_fields_write(
+                        vals, check_group_user=False, defaults=True
+                    )
+                records = super(ProjectTask, self.sudo()).create(vals_list)
+                records.with_user(self.env.user).check_access_rule("create")
+                return records
             return super().create(vals_list)
 
         self.check_access_rights("create")
@@ -86,7 +103,7 @@ class ProjectTask(models.Model):
 
     def write(self, vals):
         """Override write to handle portal user restrictions."""
-        if self.env.user.has_group("base.group_portal") and not self.env.su:
+        if self._restrict_portal_task_flow():
             forbidden_fields = set(vals) - set(self._check_portal_fields_access())
             if forbidden_fields:
                 raise AccessError(

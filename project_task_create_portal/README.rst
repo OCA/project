@@ -31,7 +31,8 @@ Project Portal Own Task Management
 This module extends the Project application by enabling portal users to create new tasks and edit their own tasks directly from the Odoo portal.
 
 
-## Features
+Features
+--------
 
 - New field on project: **Portal Task Creation Stage** 
 - Portal users can create tasks in the pre-defined stages for allowed projects
@@ -47,7 +48,8 @@ This module extends the Project application by enabling portal users to create n
 Configuration
 =============
 
-## To configure the project for task creation from the portal
+To configure the project for task creation from the portal
+----------------------------------------------------------
 
 - Go to the Project App
 - On a project kanban card, press the Settings  button
@@ -59,7 +61,8 @@ Configuration
 Usage
 =====
 
-## To create a task from the portal
+To create a task from the portal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 - Go to the portal, navigate to Projects
@@ -71,7 +74,8 @@ Usage
    - Deadline (optional) 
 - Press the Save button
 
-## To edit a task from the portal
+To edit a task from the portal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Note: the user can edit only their own tasks created
 
@@ -102,7 +106,7 @@ Credits
 Contributors
 ~~~~~~~~~~~~
 
-- [XXP](https://xxp-odoo.com):
+- `XXP <https://xxp-odoo.com>`_:
     - Maksim Shurupov
     - Mike Lapin
 

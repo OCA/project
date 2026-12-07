@@ -1,3 +1,3 @@
-- [XXP](https://xxp-odoo.com):
+- `XXP <https://xxp-odoo.com>`_:
     - Maksim Shurupov
     - Mike Lapin

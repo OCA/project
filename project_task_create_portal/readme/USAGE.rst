@@ -1,4 +1,5 @@
-## To create a task from the portal
+To create a task from the portal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
 - Go to the portal, navigate to Projects
@@ -10,7 +11,8 @@
    - Deadline (optional) 
 - Press the Save button
 
-## To edit a task from the portal
+To edit a task from the portal
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 Note: the user can edit only their own tasks created
 

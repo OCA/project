@@ -139,10 +139,15 @@
     <template id="portal_project_task_new">
         <t t-call="portal.portal_layout">
             <t t-set="additional_title">New Task</t>
-            <form action="" method="post" enctype="multipart/form-data">
+            <form
+                action=""
+                method="post"
+                enctype="multipart/form-data"
+                class="portal_task_crud"
+            >
                 <div class="row justify-content-center o_portal_details">
                     <div class="col-lg-8">
-                        <div class="row pt-4 portal_task_crud mb-4">
+                        <div class="row pt-4 mb-4">
                             <t
                                 t-call="project_task_create_portal.portal_my_task_fields"
                             />

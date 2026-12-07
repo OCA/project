@@ -5,7 +5,10 @@ odoo.define("portal.PortalProjectTaskCreate", function (require) {
     const wysiwygLoader = require("web_editor.loader");
 
     publicWidget.registry.ProjectPortalTaskCreate = publicWidget.Widget.extend({
-        selector: ".portal_task_crud",
+        selector: "form.portal_task_crud",
+        events: {
+            'click button[type="submit"]': "_onSubmitClick",
+        },
 
         start: function () {
             var def = this._super.apply(this, arguments);

@@ -1,4 +1,5 @@
-## To configure the project for task creation from the portal
+To configure the project for task creation from the portal
+----------------------------------------------------------
 
 - Go to the Project App
 - On a project kanban card, press the Settings  button
