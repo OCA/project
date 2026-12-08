@@ -51,3 +51,29 @@ class TestTaskManualProgress(TransactionCase):
     def test_project_manual_progress_no_tasks(self):
         empty_project = self.env["project.project"].create({"name": "Empty Project"})
         self.assertEqual(empty_project.manual_progress, 0)
+
+    def test_project_manual_progress_tracks_open_active_tasks(self):
+        task = self.env["project.task"].create(
+            {
+                "name": "Task with manual progress",
+                "project_id": self.project.id,
+                "manual_progress": 40,
+            }
+        )
+        open_stage = task.stage_id
+        closed_stage = self.env["project.task.type"].create(
+            {
+                "name": "Closed",
+                "fold": True,
+                "project_ids": [(4, self.project.id)],
+            }
+        )
+        self.assertEqual(self.project.manual_progress, 40)
+        task.stage_id = closed_stage
+        self.assertEqual(self.project.manual_progress, 0)
+        task.stage_id = open_stage
+        self.assertEqual(self.project.manual_progress, 40)
+        task.active = False
+        self.assertEqual(self.project.manual_progress, 0)
+        task.active = True
+        self.assertEqual(self.project.manual_progress, 40)

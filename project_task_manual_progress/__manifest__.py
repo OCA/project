@@ -2,7 +2,7 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 {
     "name": "Project Task Manual Progress",
-    "version": "18.0.1.0.0",
+    "version": "16.0.1.0.0",
     "author": "INVITU, Odoo Community Association (OCA)",
     "summary": "This module adds a manual progress field on tasks",
     "license": "AGPL-3",

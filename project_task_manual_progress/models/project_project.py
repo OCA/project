@@ -14,7 +14,7 @@ class ProjectProject(models.Model):
         help="Shows the progress of the project based on the task manual progress",
     )
 
-    @api.depends("task_ids.manual_progress")
+    @api.depends("task_ids.active", "task_ids.manual_progress")
     def _compute_manual_progress(self):
         for project in self:
             progress_tasks = project.task_ids
