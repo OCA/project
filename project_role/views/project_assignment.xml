@@ -72,46 +72,29 @@
         <field name="model">project.assignment</field>
         <field name="arch" type="xml">
             <kanban class="o_kanban_mobile">
-                <field name="company_id" groups="base.group_multi_company" />
-                <field name="project_id" />
-                <field name="user_id" />
-                <field name="role_id" />
                 <templates>
-                    <t t-name="card">
-                        <div t-attf-class="oe_kanban_global_click">
-                            <div class="row">
-                                <div class="col-2">
-                                    <img
-                                        t-attf-src="/web/image/res.users/#{record.user_id.raw_value}/avatar_128"
-                                        t-att-title="record.user_id.value"
-                                        t-att-alt="record.user_id.value"
-                                        width="40"
-                                        height="40"
-                                        class="oe_kanban_avatar float-left"
-                                    />
-                                </div>
-                                <div class="col-10">
-                                    <div>
-                                        <strong>
-                                            <t t-esc="record.user_id.value" />
-                                        </strong>
-                                    </div>
-                                    <div class="text-muted">
-                                        <span>
-                                            <t t-esc="record.role_id.value" />
-                                        </span>
-                                    </div>
-                                    <div
-                                        class="text-muted"
-                                        invisible="context.get('default_project_id', False)"
-                                    >
-                                        <span>
-                                            <t t-esc="record.project_id.value" />
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-2">
+                            <img
+                                t-att-src="'/web/image/res.users/' + record.user_id.raw_value + '/avatar_128'"
+                                t-att-alt="record.user_id.value"
+                                class="o_image_40_cover rounded"
+                            />
+                        </aside>
+                        <main>
+                            <field name="user_id" class="fw-bold" />
+                            <field name="role_id" class="text-muted" />
+                            <field
+                                name="project_id"
+                                class="text-muted"
+                                invisible="context.get('default_project_id', False)"
+                            />
+                            <field
+                                name="company_id"
+                                class="text-muted"
+                                groups="base.group_multi_company"
+                            />
+                        </main>
                     </t>
                 </templates>
             </kanban>

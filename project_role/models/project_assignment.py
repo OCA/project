@@ -20,24 +20,20 @@ class ProjectAssignment(models.Model):
     )
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         default=lambda self: self.env.company,
         ondelete="cascade",
     )
     project_id = fields.Many2one(
         comodel_name="project.project",
-        string="Project",
         ondelete="cascade",
     )
     role_id = fields.Many2one(
         comodel_name="project.role",
-        string="Role",
         required=True,
         ondelete="restrict",
     )
     user_id = fields.Many2one(
         comodel_name="res.users",
-        string="User",
         required=True,
         ondelete="restrict",
     )

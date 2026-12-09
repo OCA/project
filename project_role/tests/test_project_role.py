@@ -5,6 +5,7 @@ from unittest import mock
 
 from psycopg2 import IntegrityError
 
+from odoo import Command
 from odoo.exceptions import UserError, ValidationError
 from odoo.tests import common
 from odoo.tools.misc import mute_logger
@@ -24,6 +25,10 @@ class TestProjectRole(common.TransactionCase):
         cls.Role = cls.env["project.role"]
         cls.Assignment = cls.env["project.assignment"]
         cls.company_id = cls.env.user.company_id
+        # Since 19.0, project.role is a native model and the demo data of
+        # project creates roles: archive them so that tests start from a clean
+        # set of roles.
+        cls.Role.search([]).action_archive()
 
     def test_create_assignment(self):
         user = self.ResUsers.sudo().create(
@@ -129,6 +134,30 @@ class TestProjectRole(common.TransactionCase):
         parent_role.active = False
         with self.assertRaises(ValidationError):
             child_role.active = True
+
+    def test_native_role_fields(self):
+        """project.role is native since 19.0: its fields must be kept."""
+        user = self.ResUsers.sudo().create(
+            {
+                "name": "User",
+                "login": "user",
+                "email": "user@example.com",
+                "company_id": self.company_id.id,
+                "group_ids": [Command.link(self.ref("project.group_project_user"))],
+            }
+        )
+        parent_role = self.Role.create(
+            {"name": "Parent Role", "user_ids": [Command.link(user.id)]}
+        )
+        child_role = self.Role.create(
+            {"name": "Child Role", "parent_id": parent_role.id, "color": 3}
+        )
+
+        self.assertEqual(parent_role.user_ids, user)
+        self.assertIn(parent_role, user.project_role_ids)
+        self.assertEqual(child_role.color, 3)
+        self.assertEqual(child_role.display_name, "Parent Role / Child Role")
+        self.assertEqual(child_role.company_id, self.company_id)
 
     def test_companywide_assignments_1(self):
         user = self.ResUsers.sudo().create(

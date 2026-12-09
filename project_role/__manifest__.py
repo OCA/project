@@ -4,7 +4,7 @@
 
 {
     "name": "Project Roles",
-    "version": "19.0.1.0.0",
+    "version": "20.0.1.0.0",
     "category": "Project",
     "website": "https://github.com/OCA/project",
     "author": "CorporateHub, Odoo Community Association (OCA)",
@@ -14,8 +14,7 @@
     "summary": "Project role-based roster",
     "depends": ["project", "mail"],
     "data": [
-        "security/ir.model.access.csv",
-        "security/project_role.xml",
+        "security/ir.access.csv",
         "views/project_assignment.xml",
         "views/project_project.xml",
         "views/project_role.xml",

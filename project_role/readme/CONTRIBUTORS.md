@@ -2,3 +2,5 @@
   - Alexey Pelykh \<<alexey.pelykh@corphub.eu>\>
 - Alfadil Mustafa \<<alfadil.tabar@gmail.com>\>
 - Tharathip Chaweewongphan \<<tharathipc@ecosoft.co.th>\>
+- [Komit](https://komit-consulting.com):
+  - Quan.nhm \<<quan.nhm@komit-consulting.com>\>

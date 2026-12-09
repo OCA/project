@@ -7,16 +7,12 @@ from odoo.tools.translate import html_translate
 
 
 class ProjectRole(models.Model):
-    _name = "project.role"
-    _description = "Project Role"
+    _inherit = "project.role"
     _parent_name = "parent_id"
     _parent_store = True
     _rec_name = "complete_name"
-    _order = "complete_name"
+    _order = "sequence, complete_name, id"
 
-    active = fields.Boolean(
-        default=True,
-    )
     parent_path = fields.Char(index=True)
     parent_id = fields.Many2one(
         string="Parent Role",
@@ -33,16 +29,11 @@ class ProjectRole(models.Model):
     complete_name = fields.Char(
         compute="_compute_complete_name", store=True, recursive=True
     )
-    name = fields.Char(
-        translate=True,
-        required=True,
-    )
     description = fields.Html(
         translate=html_translate,
     )
     company_id = fields.Many2one(
         comodel_name="res.company",
-        string="Company",
         default=lambda self: self.env.company,
         ondelete="cascade",
     )
