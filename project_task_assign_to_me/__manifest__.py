@@ -3,7 +3,7 @@
 {
     "name": "Project Task Assign To Me",
     "summary": "Assign yourself to a task from its form with one click",
-    "version": "18.0.1.0.0",
+    "version": "19.0.1.0.0",
     "category": "Project",
     "website": "https://github.com/OCA/project",
     "author": "Tecnativa, Odoo Community Association (OCA)",
