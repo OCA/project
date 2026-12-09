@@ -185,8 +185,8 @@
         <field name="domain">[('project_id','=',active_id)]</field>
     </record>
     <menuitem
-        name="Assignments"
         id="menu_project_assignments"
+        name="Assignments"
         parent="project.menu_main_pm"
         action="project_assignment_view_all_action"
         sequence="2"
