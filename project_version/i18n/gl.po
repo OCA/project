@@ -6,77 +6,91 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_version__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: project_version
 #: model:ir.model,name:project_version.model_project_project
 #: model:ir.model.fields,field_description:project_version.field_project_version__project_id
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_version
 #: model:ir.actions.act_window,name:project_version.action_project_version
 #: model:ir.model,name:project_version.model_project_version
 #: model:ir.ui.menu,name:project_version.menu_action_project_version
 #: model_terms:ir.ui.view,arch_db:project_version.project_version_form
+#, fuzzy
 msgid "Project Version"
-msgstr ""
+msgstr "Versión do proxecto"
 
 #. module: project_version
 #: model:ir.model,name:project_version.model_project_task
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: project_version
 #: model:ir.model.fields,field_description:project_version.field_project_project__version_ids
 #: model:ir.model.fields,field_description:project_version.field_project_task__version_id
 #: model_terms:ir.ui.view,arch_db:project_version.project_project_version_form
 #: model_terms:ir.ui.view,arch_db:project_version.project_task_search
+#, fuzzy
 msgid "Version"
-msgstr ""
+msgstr "Versión"
