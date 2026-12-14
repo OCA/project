@@ -6,126 +6,151 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_task_recurring_activity
 #: model_terms:ir.ui.view,arch_db:project_task_recurring_activity.view_recurring_activity_form
+#, fuzzy
 msgid "Activities"
-msgstr ""
+msgstr "Actividades"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__activity_type_id
+#, fuzzy
 msgid "Activity Type"
-msgstr ""
+msgstr "Tipo de actividade"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__user_id
+#, fuzzy
 msgid "Assigned to"
-msgstr ""
+msgstr "Asignado a"
 
 #. module: project_task_recurring_activity
 #: model_terms:ir.ui.view,arch_db:project_task_recurring_activity.view_recurring_activity_form
+#, fuzzy
 msgid "Create Next Recurring Task"
-msgstr ""
+msgstr "Crear a seguinte tarefa recorrente"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_project_task__custom_activity_ids
+#, fuzzy
 msgid "Custom Activity"
-msgstr ""
+msgstr "Actividade personalizada"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__days_after_task_creation_date
+#, fuzzy
 msgid "Days After Task Creation Date"
-msgstr ""
+msgstr "Días despois da data de creación da tarefa"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_project_task_recurrence__old_date_recurring_task
+#, fuzzy
 msgid "Old Date Recurring Task"
-msgstr ""
+msgstr "Tarefa recorrente con data anterior"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__project_task_id
+#, fuzzy
 msgid "Project Task"
-msgstr ""
+msgstr "Tarefa de proxecto"
 
 #. module: project_task_recurring_activity
 #: model:ir.actions.server,name:project_task_recurring_activity.ir_cron_recurring_activities_ir_actions_server
 #: model:ir.cron,cron_name:project_task_recurring_activity.ir_cron_recurring_activities
+#, fuzzy
 msgid "Project: Create Recurring Activities"
-msgstr ""
+msgstr "Proxecto: crear actividades recorrentes"
 
 #. module: project_task_recurring_activity
 #: model:ir.model,name:project_task_recurring_activity.model_recurring_activity
+#, fuzzy
 msgid "Recurring activity"
-msgstr ""
+msgstr "Actividade recorrente"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__summary
+#, fuzzy
 msgid "Summary"
-msgstr ""
+msgstr "Resumo"
 
 #. module: project_task_recurring_activity
 #: model:ir.model,name:project_task_recurring_activity.model_project_task
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: project_task_recurring_activity
 #: model:ir.model,name:project_task_recurring_activity.model_project_task_recurrence
+#, fuzzy
 msgid "Task Recurrence"
-msgstr ""
+msgstr "Recorrencia de tarefas"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_project_task__recurring_activity_ids
+#, fuzzy
 msgid "activity"
-msgstr ""
+msgstr "actividade"
 
 #. module: project_task_recurring_activity
 #: model:ir.model.fields,field_description:project_task_recurring_activity.field_recurring_activity__next_recurrence_date
+#, fuzzy
 msgid "next_date"
-msgstr ""
+msgstr "next_date"
