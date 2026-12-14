@@ -6,240 +6,296 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid ""
 "<strong>Color:</strong> Choose a color index from 0 to 11 for the status "
 "bubble"
 msgstr ""
+"<strong>Cor:</strong> Escolla un índice de cor do 0 ao 11 para a burbulla de "
+"estado"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid "<strong>Name:</strong> The display name that users will see"
-msgstr ""
+msgstr "<strong>Nome:</strong> O nome para mostrar que verán os usuarios"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid ""
 "<strong>Sequence:</strong> Lower numbers appear first in selection lists"
 msgstr ""
+"<strong>Secuencia:</strong> Os números máis baixos aparecen primeiro nas "
+"listas de selección"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid ""
 "<strong>Technical Name:</strong> A unique identifier used internally "
 "(lowercase, no spaces)"
 msgstr ""
+"<strong>Nome técnico:</strong> Un identificador único usado internamente "
+"(minúsculas, sen espazos)"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__active
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_search
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid ""
 "After creating custom states, they will be available in the\n"
 "                                    Project status selection widgets."
 msgstr ""
+"Despois de crear estados personalizados, estarán dispoñibles nos\n"
+"                                    widgets de selección de estado do "
+"proxecto."
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_search
+#, fuzzy
 msgid "Archived"
-msgstr ""
+msgstr "Arquivado"
 
 #. module: project_state_extend
 #: model:project.state.extend,name:project_state_extend.state_blocked
+#, fuzzy
 msgid "Blocked"
-msgstr ""
+msgstr "Bloqueado"
 
 #. module: project_state_extend
 #. odoo-python
 #: code:addons/project_state_extend/models/project_state_extend.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Cannot delete '%(name)s' because it is used in %(projects)s project(s) and "
 "%(updates)s update(s)."
 msgstr ""
+"Non se pode eliminar '%(name)s' porque se usa en %(projects)s proxecto(s) e %"
+"(updates)s actualización(s)."
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__color
+#, fuzzy
 msgid "Color Index"
-msgstr ""
+msgstr "Índice de cores"
 
 #. module: project_state_extend
 #: model:ir.model.fields,help:project_state_extend.field_project_state_extend__color
+#, fuzzy
 msgid "Color index for the status bubble (0-11)"
-msgstr ""
+msgstr "Índice de cor para a burbulla de estado (0-11)"
 
 #. module: project_state_extend
 #: model_terms:ir.actions.act_window,help:project_state_extend.project_state_custom_action
+#, fuzzy
 msgid "Create a new Custom Project State"
-msgstr ""
+msgstr "Crear un novo estado de proxecto personalizado"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid "Creating Custom Project States"
-msgstr ""
+msgstr "Creación de estados de proxecto personalizados"
 
 #. module: project_state_extend
 #: model:ir.actions.act_window,name:project_state_extend.project_state_custom_action
+#, fuzzy
 msgid "Custom Project States"
-msgstr ""
+msgstr "Estados de proxecto personalizados"
 
 #. module: project_state_extend
 #: model:ir.ui.menu,name:project_state_extend.project_state_custom_menu
+#, fuzzy
 msgid "Custom States"
-msgstr ""
+msgstr "Estados personalizados"
 
 #. module: project_state_extend
 #: model_terms:ir.actions.act_window,help:project_state_extend.project_state_custom_action
+#, fuzzy
 msgid ""
 "Define custom states that can be assigned to projects and tasks,\n"
 "                providing additional status options beyond the standard ones."
 msgstr ""
+"Defina estados personalizados que se poidan asignar a proxectos e tarefas,\n"
+"                ofrecendo opcións de estado adicionais ás estándar."
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: project_state_extend
 #: model:ir.model,name:project_state_extend.model_project_state_extend
+#, fuzzy
 msgid "Extended Project State"
-msgstr ""
+msgstr "Estado de proxecto estendido"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: project_state_extend
 #: model_terms:ir.ui.view,arch_db:project_state_extend.project_state_custom_view_form
+#, fuzzy
 msgid "Help"
-msgstr ""
+msgstr "Axuda"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: project_state_extend
 #: model:project.state.extend,name:project_state_extend.state_in_testing
+#, fuzzy
 msgid "In Testing"
-msgstr ""
+msgstr "En probas"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_project__last_update_status
+#, fuzzy
 msgid "Last Update Status"
-msgstr ""
+msgstr "Último estado de actualización"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: project_state_extend
 #: model:project.state.extend,name:project_state_extend.state_pending_review
+#, fuzzy
 msgid "Pending Review"
-msgstr ""
+msgstr "Pendente de revisión"
 
 #. module: project_state_extend
 #: model:ir.model,name:project_state_extend.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_state_extend
 #: model:ir.model,name:project_state_extend.model_project_update
+#, fuzzy
 msgid "Project Update"
-msgstr ""
+msgstr "Actualización do proxecto"
 
 #. module: project_state_extend
 #: model:project.state.extend,name:project_state_extend.state_ready_deploy
+#, fuzzy
 msgid "Ready to Deploy"
-msgstr ""
+msgstr "Listo para despregar"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: project_state_extend
 #: model:ir.model.fields,help:project_state_extend.field_project_state_extend__sequence
+#, fuzzy
 msgid "Sequence for ordering. Lower values appear first."
-msgstr ""
+msgstr "Secuencia para a ordenación. Os valores máis baixos aparecen primeiro."
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_update__status
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
 
 #. module: project_state_extend
 #: model:ir.model.fields,field_description:project_state_extend.field_project_state_extend__technical_name
+#, fuzzy
 msgid "Technical Name"
-msgstr ""
+msgstr "Nome técnico"
 
 #. module: project_state_extend
 #. odoo-python
 #: code:addons/project_state_extend/models/project_state_extend.py:0
-#, python-format
+#, fuzzy, python-format
 msgid "Technical name '%s' is reserved by native project states."
-msgstr ""
+msgstr "O nome técnico '%s' está reservado polos estados de proxecto nativos."
 
 #. module: project_state_extend
 #. odoo-python
 #: code:addons/project_state_extend/models/project_state_extend.py:0
-#, python-format
+#, fuzzy, python-format
 msgid ""
 "Technical name must be lowercase, start with a letter, and contain only "
 "letters, numbers, and underscores."
 msgstr ""
+"O nome técnico debe estar en minúsculas, comezar por unha letra e conter só "
+"letras, números e guións baixos."
 
 #. module: project_state_extend
 #: model:ir.model.constraint,message:project_state_extend.constraint_project_state_extend_technical_name_uniq
+#, fuzzy
 msgid "Technical name must be unique!"
-msgstr ""
+msgstr "O nome técnico debe ser único!"
 
 #. module: project_state_extend
 #: model:ir.model.fields,help:project_state_extend.field_project_state_extend__technical_name
+#, fuzzy
 msgid "Technical name used internally. Must be unique and lowercase."
-msgstr ""
+msgstr "Nome técnico usado internamente. Debe ser único e estar en minúsculas."
 
 #. module: project_state_extend
 #: model:project.state.extend,name:project_state_extend.state_waiting_client
+#, fuzzy
 msgid "Waiting Client"
-msgstr ""
+msgstr "Á espera do cliente"
