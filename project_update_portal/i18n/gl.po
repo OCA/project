@@ -6,81 +6,97 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_updates_link
+#, fuzzy
 msgid "<i class=\"fa fa-list\"/> View Updates"
-msgstr ""
+msgstr "<i class=\"fa fa-list\"/> Ver actualizacións"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_update
+#, fuzzy
 msgid "<strong>Author:</strong>"
-msgstr ""
+msgstr "<strong>Autor:</strong>"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_update
+#, fuzzy
 msgid "<strong>Date:</strong>"
-msgstr ""
+msgstr "<strong>Data:</strong>"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_update
+#, fuzzy
 msgid "<strong>Description:</strong>"
-msgstr ""
+msgstr "<strong>Descrición:</strong>"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_update
+#, fuzzy
 msgid "<strong>Progress:</strong>"
-msgstr ""
+msgstr "<strong>Progreso:</strong>"
 
 #. module: project_update_portal
 #: model:ir.model.fields,field_description:project_update_portal.field_project_update__access_warning
+#, fuzzy
 msgid "Access warning"
-msgstr ""
+msgstr "Advertencia de acceso"
 
 #. module: project_update_portal
 #: model:ir.model.fields,help:project_update_portal.field_project_update__access_url
+#, fuzzy
 msgid "Customer Portal URL"
-msgstr ""
+msgstr "URL do portal de cliente"
 
 #. module: project_update_portal
 #: model:ir.model.fields,field_description:project_update_portal.field_project_update__access_url
+#, fuzzy
 msgid "Portal Access URL"
-msgstr ""
+msgstr "URL de acceso ao portal"
 
 #. module: project_update_portal
 #: model:ir.model,name:project_update_portal.model_project_update
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_update
+#, fuzzy
 msgid "Project Update"
-msgstr ""
+msgstr "Actualización do proxecto"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_updates
+#, fuzzy
 msgid "Project Updates"
-msgstr ""
+msgstr "Actualizacións do proxecto"
 
 #. module: project_update_portal
 #: model:ir.model.fields,field_description:project_update_portal.field_project_update__access_token
+#, fuzzy
 msgid "Security Token"
-msgstr ""
+msgstr "Token de seguridade"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_updates
+#, fuzzy
 msgid "There are no updates for this project."
-msgstr ""
+msgstr "Non hai actualizacións para este proxecto."
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_layout_updates
+#, fuzzy
 msgid "Updates"
-msgstr ""
+msgstr "Actualizacións"
 
 #. module: project_update_portal
 #: model_terms:ir.ui.view,arch_db:project_update_portal.portal_my_project_updates
+#, fuzzy
 msgid "Updates for"
-msgstr ""
+msgstr "Actualizacións de"
