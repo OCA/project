@@ -6,233 +6,272 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-14 22:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_needaction
+#, fuzzy
 msgid "Action Needed"
-msgstr ""
+msgstr "Acción necesaria"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__actionee_id
+#, fuzzy
 msgid "Actionee"
-msgstr ""
+msgstr "Responsable da acción"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__state__active
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_search_view
+#, fuzzy
 msgid "Active"
-msgstr ""
+msgstr "Activo"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_attachment_count
+#, fuzzy
 msgid "Attachment Count"
-msgstr ""
+msgstr "Número de ficheiros adxuntos"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__project_risk_category_id
+#, fuzzy
 msgid "Category"
-msgstr ""
+msgstr "Categoría"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__state__closed
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Closed"
-msgstr ""
+msgstr "Pechado"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__create_uid
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__create_uid
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__create_uid
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__create_date
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__create_date
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__create_date
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__10
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Critical"
-msgstr ""
+msgstr "Crítico"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__description
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__description
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__display_name
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__display_name
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__display_name
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__state__draft
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Draft"
-msgstr ""
+msgstr "Borrador"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__impact__5
+#, fuzzy
 msgid "Extreme"
-msgstr ""
+msgstr "Extremo"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_follower_ids
+#, fuzzy
 msgid "Followers"
-msgstr ""
+msgstr "Seguidores"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_partner_ids
+#, fuzzy
 msgid "Followers (Partners)"
-msgstr ""
+msgstr "Seguidores (Contactos)"
 
 #. module: project_risk
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_search_view
+#, fuzzy
 msgid "Group By..."
-msgstr ""
+msgstr "Agrupar por..."
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__has_message
+#, fuzzy
 msgid "Has Message"
-msgstr ""
+msgstr "Ten unha mensaxe"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__proximity__4
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__8
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "High"
-msgstr ""
+msgstr "Alta"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__id
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__id
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__id
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: project_risk
 #: model:ir.model.fields,help:project_risk.field_project_risk__message_needaction
+#, fuzzy
 msgid "If checked, new messages require your attention."
-msgstr ""
+msgstr "Se está marcada, hai novas mensaxes que requiren a súa atención."
 
 #. module: project_risk
 #: model:ir.model.fields,help:project_risk.field_project_risk__message_has_error
+#, fuzzy
 msgid "If checked, some messages have a delivery error."
-msgstr ""
+msgstr "Se está marcada, algunhas mensaxes teñen erro de envío."
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__proximity__6
+#, fuzzy
 msgid "Imminent"
-msgstr ""
+msgstr "Inminente"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__impact
+#, fuzzy
 msgid "Impact"
-msgstr ""
+msgstr "Impacto"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_is_follower
+#, fuzzy
 msgid "Is Follower"
-msgstr ""
+msgstr "É seguidor"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk____last_update
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category____last_update
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response____last_update
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category____last_update
+#, fuzzy
 msgid "Last Modified on"
-msgstr ""
+msgstr "Última modificación o"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__write_uid
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__write_uid
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__write_uid
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__write_date
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__write_date
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__write_date
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__probability__4
+#, fuzzy
 msgid "Likely"
-msgstr ""
+msgstr "Probable"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__proximity__2
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__4
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Low"
-msgstr ""
+msgstr "Baixa"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__5
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Low-Medium"
-msgstr ""
+msgstr "Baixo-Medio"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_main_attachment_id
+#, fuzzy
 msgid "Main Attachment"
-msgstr ""
+msgstr "Anexos principais"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__proximity__3
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__6
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Medium"
-msgstr ""
+msgstr "Medio"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__7
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Medium-High"
-msgstr ""
+msgstr "Medio-Alto"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_has_error
+#, fuzzy
 msgid "Message Delivery error"
-msgstr ""
+msgstr "Erro de envío de mensaxe"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_ids
+#, fuzzy
 msgid "Messages"
-msgstr ""
+msgstr "Mensaxes"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__impact__2
+#, fuzzy
 msgid "Minor"
-msgstr ""
+msgstr "Menor"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__impact__3
+#, fuzzy
 msgid "Moderate"
-msgstr ""
+msgstr "Moderado"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__1
@@ -243,180 +282,213 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__name
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_category__name
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response_category__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_needaction_counter
+#, fuzzy
 msgid "Number of Actions"
-msgstr ""
+msgstr "Número de accións"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__message_has_error_counter
+#, fuzzy
 msgid "Number of errors"
-msgstr ""
+msgstr "Número de erros"
 
 #. module: project_risk
 #: model:ir.model.fields,help:project_risk.field_project_risk__message_needaction_counter
+#, fuzzy
 msgid "Number of messages requiring action"
-msgstr ""
+msgstr "Número de mensaxes que requiren unha acción"
 
 #. module: project_risk
 #: model:ir.model.fields,help:project_risk.field_project_risk__message_has_error_counter
+#, fuzzy
 msgid "Number of messages with delivery error"
-msgstr ""
+msgstr "Número de mensaxes con erro de envío"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__owner_id
+#, fuzzy
 msgid "Owner"
-msgstr ""
+msgstr "Propietario"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__probability__3
+#, fuzzy
 msgid "Possible"
-msgstr ""
+msgstr "Posible"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__probability
+#, fuzzy
 msgid "Probability"
-msgstr ""
+msgstr "Probabilidade"
 
 #. module: project_risk
 #: model:ir.model,name:project_risk.model_project_project
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__project_id
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_search_view
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_risk
 #: model:ir.model,name:project_risk.model_project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_project__project_risk_ids
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__project_risk_id
+#, fuzzy
 msgid "Project Risk"
-msgstr ""
+msgstr "Risco do proxecto"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_project__project_risk_count
+#, fuzzy
 msgid "Project Risk Count"
-msgstr ""
+msgstr "Reconto de riscos do proxecto"
 
 #. module: project_risk
 #: model:ir.model,name:project_risk.model_project_risk_category
+#, fuzzy
 msgid "Project Risks Categories"
-msgstr ""
+msgstr "Categorías de riscos do proxecto"
 
 #. module: project_risk
 #: model:ir.model,name:project_risk.model_project_risk_response
+#, fuzzy
 msgid "Project Risks Responses"
-msgstr ""
+msgstr "Respostas aos riscos do proxecto"
 
 #. module: project_risk
 #: model:ir.model,name:project_risk.model_project_risk_response_category
+#, fuzzy
 msgid "Project Risks Responses Categories"
-msgstr ""
+msgstr "Categorías de respostas aos riscos do proxecto"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__proximity
+#, fuzzy
 msgid "Proximity"
-msgstr ""
+msgstr "Proximidade"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__probability__1
+#, fuzzy
 msgid "Rare"
-msgstr ""
+msgstr "Raro"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__rating
+#, fuzzy
 msgid "Rating"
-msgstr ""
+msgstr "Cualificación"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__project_risk_response_ids
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Response"
-msgstr ""
+msgstr "Resposta"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__project_risk_response_category_id
+#, fuzzy
 msgid "Response Category"
-msgstr ""
+msgstr "Categoría de resposta"
 
 #. module: project_risk
 #: model:ir.actions.act_window,name:project_risk.project_risk_category_action
 #: model:ir.ui.menu,name:project_risk.project_risk_category_menu
+#, fuzzy
 msgid "Risk Categories"
-msgstr ""
+msgstr "Categorías de risco"
 
 #. module: project_risk
 #: model:ir.actions.act_window,name:project_risk.project_risk_response_category_action
 #: model:ir.ui.menu,name:project_risk.project_risk_response_category_menu
+#, fuzzy
 msgid "Risk Response Categories"
-msgstr ""
+msgstr "Categorías de resposta ao risco"
 
 #. module: project_risk
 #: model:ir.actions.act_window,name:project_risk.project_risk_action
 #: model:ir.ui.menu,name:project_risk.project_risk_menu
 #: model_terms:ir.ui.view,arch_db:project_risk.edit_project
 #: model_terms:ir.ui.view,arch_db:project_risk.project_completion_kanban
+#, fuzzy
 msgid "Risks"
-msgstr ""
+msgstr "Riscos"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk_response__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__impact__4
+#, fuzzy
 msgid "Significant"
-msgstr ""
+msgstr "Significativo"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__state
+#, fuzzy
 msgid "State"
-msgstr ""
+msgstr "Estado"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__impact__1
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__2
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Trivial"
-msgstr ""
+msgstr "Trivial"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__probability__2
+#, fuzzy
 msgid "Unlikely"
-msgstr ""
+msgstr "Pouco probable"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__proximity__5
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__9
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Very High"
-msgstr ""
+msgstr "Moi alta"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__rating__3
 #: model_terms:ir.ui.view,arch_db:project_risk.project_risk_form_view
+#, fuzzy
 msgid "Very Low"
-msgstr ""
+msgstr "Moi baixa"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__probability__5
+#, fuzzy
 msgid "Very likely"
-msgstr ""
+msgstr "Moi probable"
 
 #. module: project_risk
 #: model:ir.model.fields.selection,name:project_risk.selection__project_risk__proximity__1
+#, fuzzy
 msgid "Very low"
-msgstr ""
+msgstr "Moi baixo"
 
 #. module: project_risk
 #: model:ir.model.fields,field_description:project_risk.field_project_risk__website_message_ids
+#, fuzzy
 msgid "Website Messages"
-msgstr ""
+msgstr "Mensaxes do sitio web"
 
 #. module: project_risk
 #: model:ir.model.fields,help:project_risk.field_project_risk__website_message_ids
+#, fuzzy
 msgid "Website communication history"
-msgstr ""
+msgstr "Historial de comunicación do sitio web"
