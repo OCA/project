@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 16.0\n"
 "Report-Msgid-Bugs-To: \n"
-"PO-Revision-Date: 2026-05-23 18:47+0000\n"
+"PO-Revision-Date: 2026-12-14 16:47+0000\n"
 "Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "Language: gl\n"
@@ -14,7 +14,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.15.2\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_stock
 #: model:ir.model.fields,field_description:project_stock.field_project_task__allow_moves_action_assign
@@ -70,8 +70,9 @@ msgstr "Data para analítica"
 
 #. module: project_stock
 #: model_terms:ir.ui.view,arch_db:project_stock.view_stock_move_raw_tree
+#, fuzzy
 msgid "Are you sure you want to proceed?"
-msgstr ""
+msgstr "Está seguro de que quere continuar?"
 
 #. module: project_stock
 #: model:ir.model.fields.selection,name:project_stock.selection__project_task__stock_state__assigned
@@ -138,8 +139,9 @@ msgstr "Realizar movementos feitos"
 
 #. module: project_stock
 #: model_terms:ir.ui.view,arch_db:project_stock.view_stock_move_raw_tree
+#, fuzzy
 msgid "Forecasted Report"
-msgstr ""
+msgstr "Informe prognosticado"
 
 #. module: project_stock
 #: model:ir.model.fields,field_description:project_stock.field_project_task__group_id
@@ -256,8 +258,9 @@ msgstr "Refugallos"
 
 #. module: project_stock
 #: model:ir.model.fields,field_description:project_stock.field_stock_move__show_cancel_button_in_task
+#, fuzzy
 msgid "Show Cancel Button In Task"
-msgstr ""
+msgstr "Mostrar o botón Cancelar na tarefa"
 
 #. module: project_stock
 #: model:ir.model.fields,field_description:project_stock.field_project_project__location_id
