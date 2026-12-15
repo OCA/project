@@ -6,79 +6,94 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_budget
 #: model:ir.model,name:project_budget.model_crossovered_budget
 #: model:ir.model.fields,field_description:project_budget.field_project_project__budget_id
 #: model_terms:ir.ui.view,arch_db:project_budget.project_budget_inherit_form
+#, fuzzy
 msgid "Budget"
-msgstr ""
+msgstr "Orzamento"
 
 #. module: project_budget
 #: model:ir.model.fields,field_description:project_budget.field_project_project__budget_id_lines
 #: model_terms:ir.ui.view,arch_db:project_budget.project_budget_inherit_form
+#, fuzzy
 msgid "Budget Lines"
-msgstr ""
+msgstr "Liñas de orzamento"
 
 #. module: project_budget
 #: model:ir.model.fields,field_description:project_budget.field_project_project__budget_state
+#, fuzzy
 msgid "Budget Status"
-msgstr ""
+msgstr "Estado do orzamento"
 
 #. module: project_budget
 #: model:ir.model.fields,field_description:project_budget.field_crossovered_budget__analytic_account_id
+#, fuzzy
 msgid "Default Analytic Account"
-msgstr ""
+msgstr "Conta analítica predeterminada"
 
 #. module: project_budget
 #: model:res.groups,name:project_budget.group_project_budget_manager
+#, fuzzy
 msgid "Manager"
-msgstr ""
+msgstr "Xerente"
 
 #. module: project_budget
 #: model_terms:ir.ui.view,arch_db:project_budget.project_budget_inherit_form
+#, fuzzy
 msgid "Planned Amount"
-msgstr ""
+msgstr "Importe planificado"
 
 #. module: project_budget
 #: model_terms:ir.ui.view,arch_db:project_budget.project_budget_inherit_form
+#, fuzzy
 msgid "Practical Amount"
-msgstr ""
+msgstr "Importe real"
 
 #. module: project_budget
 #: model:ir.model,name:project_budget.model_project_project
 #: model:ir.model.fields,field_description:project_budget.field_crossovered_budget__project_id
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_budget
 #: model:ir.module.category,name:project_budget.module_category_project_budget
+#, fuzzy
 msgid "Project Budget"
-msgstr ""
+msgstr "Orzamento do proxecto"
 
 #. module: project_budget
 #: model_terms:ir.ui.view,arch_db:project_budget.project_budget_inherit_form
+#, fuzzy
 msgid "Project Period"
-msgstr ""
+msgstr "Período do proxecto"
 
 #. module: project_budget
 #: model_terms:ir.ui.view,arch_db:project_budget.project_budget_inherit_form
+#, fuzzy
 msgid "Theoretical Amount"
-msgstr ""
+msgstr "Importe teórico"
 
 #. module: project_budget
 #: model:ir.module.category,description:project_budget.module_category_project_budget
+#, fuzzy
 msgid "User access level for Project Budgets"
-msgstr ""
+msgstr "Nivel de acceso de usuario para os orzamentos de proxecto"
 
 #. module: project_budget
 #: model:res.groups,name:project_budget.group_project_budget_viewer
+#, fuzzy
 msgid "Viewer"
-msgstr ""
+msgstr "Visor"
