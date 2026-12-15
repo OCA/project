@@ -6,32 +6,38 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_task_default_user
 #: model:ir.model.fields,field_description:project_task_default_user.field_project_project__default_user_ids
+#, fuzzy
 msgid "Default Users for Tasks"
-msgstr ""
+msgstr "Usuarios predeterminados para as tarefas"
 
 #. module: project_task_default_user
 #: model:ir.model.fields,field_description:project_task_default_user.field_project_task_type__default_user_ids
+#, fuzzy
 msgid "Default Users for this Stage"
-msgstr ""
+msgstr "Usuarios predeterminados para esta etapa"
 
 #. module: project_task_default_user
 #: model_terms:ir.ui.view,arch_db:project_task_default_user.project_edit_project_inherit_default_user
+#, fuzzy
 msgid "Default users"
-msgstr ""
+msgstr "Usuarios predeterminados"
 
 #. module: project_task_default_user
 #: model:ir.model.fields,help:project_task_default_user.field_project_project__project_task_assignment_mode
 #: model:ir.model.fields,help:project_task_default_user.field_project_task_type__stage_task_assignment_mode
+#, fuzzy
 msgid ""
 "Defines how default users are applied:\n"
 "- Replace: overwrite existing users\n"
@@ -39,49 +45,66 @@ msgid ""
 "\n"
 "Applied on task creation and stage changes."
 msgstr ""
+"Define como se aplican os usuarios predeterminados:\n"
+"- Substituír: sobrescribir os usuarios existentes\n"
+"- Combinar: engadir os usuarios predeterminados aos existentes\n"
+"\n"
+"Aplícase á creación de tarefas e aos cambios de etapa."
 
 #. module: project_task_default_user
 #: model:ir.model.fields,help:project_task_default_user.field_project_project__default_user_ids
 #: model:ir.model.fields,help:project_task_default_user.field_project_task_type__default_user_ids
+#, fuzzy
 msgid ""
 "If set, tasks will automatically be assigned to these users. On new tasks, "
 "this applies if no users are set. On stage change, the users are replaced "
 "only if the new stage has default users."
 msgstr ""
+"Se está definido, as tarefas asignaranse automaticamente a estes usuarios. "
+"Nas tarefas novas, aplícase se non hai usuarios definidos. Ao cambiar de "
+"etapa, os usuarios só se substitúen se a nova etapa ten usuarios "
+"predeterminados."
 
 #. module: project_task_default_user
 #: model:ir.model.fields.selection,name:project_task_default_user.selection__project_project__project_task_assignment_mode__merge
 #: model:ir.model.fields.selection,name:project_task_default_user.selection__project_task_type__stage_task_assignment_mode__merge
+#, fuzzy
 msgid "Merge"
-msgstr ""
+msgstr "Fusionar"
 
 #. module: project_task_default_user
 #: model:ir.model,name:project_task_default_user.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_task_default_user
 #: model:ir.model.fields,field_description:project_task_default_user.field_project_project__project_task_assignment_mode
+#, fuzzy
 msgid "Project Task Assignment Mode"
-msgstr ""
+msgstr "Modo de asignación de tarefas do proxecto"
 
 #. module: project_task_default_user
 #: model:ir.model.fields.selection,name:project_task_default_user.selection__project_project__project_task_assignment_mode__replace
 #: model:ir.model.fields.selection,name:project_task_default_user.selection__project_task_type__stage_task_assignment_mode__replace
+#, fuzzy
 msgid "Replace"
-msgstr ""
+msgstr "Substituír"
 
 #. module: project_task_default_user
 #: model:ir.model.fields,field_description:project_task_default_user.field_project_task_type__stage_task_assignment_mode
+#, fuzzy
 msgid "Stage Task Assignment Mode"
-msgstr ""
+msgstr "Modo de asignación de tarefas da etapa"
 
 #. module: project_task_default_user
 #: model:ir.model,name:project_task_default_user.model_project_task
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: project_task_default_user
 #: model:ir.model,name:project_task_default_user.model_project_task_type
+#, fuzzy
 msgid "Task Stage"
-msgstr ""
+msgstr "Etapa da tarefa"
