@@ -6,46 +6,55 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_share
 #: model:ir.model,name:project_share.model_project_collaborator
+#, fuzzy
 msgid "Collaborators in project shared"
-msgstr ""
+msgstr "Colaboradores en proxectos compartidos"
 
 #. module: project_share
 #: model:ir.model.fields,field_description:project_share.field_project_project__edit_collaborator_ids
+#, fuzzy
 msgid "Editing Collaborators"
-msgstr ""
+msgstr "Colaboradores con edición"
 
 #. module: project_share
 #: model:ir.model,name:project_share.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_share
 #: model:ir.model,name:project_share.model_project_share_wizard
+#, fuzzy
 msgid "Project Sharing"
-msgstr ""
+msgstr "Compartir proxectos"
 
 #. module: project_share
 #: model:ir.model,name:project_share.model_project_share_collaborator_wizard
+#, fuzzy
 msgid "Project Sharing Collaborator Wizard"
-msgstr ""
+msgstr "Asistente de colaborador para compartir proxectos"
 
 #. module: project_share
 #: model:ir.model.fields,field_description:project_share.field_project_collaborator__readonly
 #: model:ir.model.fields,field_description:project_share.field_project_share_collaborator_wizard__readonly
+#, fuzzy
 msgid "Readonly"
-msgstr ""
+msgstr "Só lectura"
 
 #. module: project_share
 #: model:ir.model,name:project_share.model_project_task
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
