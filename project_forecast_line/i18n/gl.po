@@ -6,89 +6,108 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_forecast_line
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.res_config_settings_view_form
+#, fuzzy
 msgid "Allow to see forecast dates on quotations"
-msgstr ""
+msgstr "Permitir ver as datas previstas nos orzamentos"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_res_company
+#, fuzzy
 msgid "Companies"
-msgstr ""
+msgstr "Empresas"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__company_id
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_res_config_settings
+#, fuzzy
 msgid "Config Settings"
-msgstr ""
+msgstr "Axustes de configuración"
 
 #. module: project_forecast_line
 #: model:ir.ui.menu,name:project_forecast_line.menu_forecast_config
+#, fuzzy
 msgid "Configuration"
-msgstr ""
+msgstr "Configuración"
 
 #. module: project_forecast_line
 #: model:ir.model.fields.selection,name:project_forecast_line.selection__forecast_line__type__confirmed
 #: model:ir.model.fields.selection,name:project_forecast_line.selection__project_project_stage__forecast_line_type__confirmed
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__confirmed_consolidated_forecast
+#, fuzzy
 msgid "Confirmed lines consolidated forecast"
-msgstr ""
+msgstr "Previsión consolidada de liñas confirmadas"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__consolidated_forecast
+#, fuzzy
 msgid "Consolidated Forecast"
-msgstr ""
+msgstr "Previsión consolidada"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_forecast_line__consolidated_forecast
+#, fuzzy
 msgid "Consolidated forecast for lines of all types consumed"
-msgstr ""
+msgstr "Previsión consolidada das liñas de todo tipo consumidas"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_forecast_line__confirmed_consolidated_forecast
+#, fuzzy
 msgid "Consolidated forecast for lines of type confirmed"
-msgstr ""
+msgstr "Previsión consolidada das liñas de tipo confirmadas"
 
 #. module: project_forecast_line
 #: model:product.template,name:project_forecast_line.product_product_consultant_product_template
+#, fuzzy
 msgid "Consultant"
-msgstr ""
+msgstr "Consultor"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__cost
+#, fuzzy
 msgid "Cost"
-msgstr ""
+msgstr "Custo"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_forecast_line__cost
+#, fuzzy
 msgid ""
 "Cost, in company currency. Cost is positive for things which add forecast, "
 "such as employees and negative for things which consume forecast such as "
 "holidays, sales, or tasks. "
 msgstr ""
+"Custo, na moeda da empresa. O custo é positivo para os elementos que engaden "
+"previsións, como os empregados, e negativo para os elementos que consomen "
+"previsións, como as vacacións, as vendas ou as tarefas. "
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__create_date
+#, fuzzy
 msgid "Created On"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__create_uid
@@ -99,8 +118,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__create_uid
 #: model:ir.model.fields,field_description:project_forecast_line.field_resource_calendar_leaves__create_uid
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__create_date
@@ -110,63 +130,75 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_leave__create_date
 #: model:ir.model.fields,field_description:project_forecast_line.field_resource_calendar_leaves__create_date
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__currency_id
+#, fuzzy
 msgid "Currency"
-msgstr ""
+msgstr "Moeda"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__date_end
+#, fuzzy
 msgid "Date End"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__date_from
+#, fuzzy
 msgid "Date From"
-msgstr ""
+msgstr "Data desde"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__date_start
+#, fuzzy
 msgid "Date Start"
-msgstr ""
+msgstr "Data de inicio"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__date_to
+#, fuzzy
 msgid "Date To"
-msgstr ""
+msgstr "Data ata"
 
 #. module: project_forecast_line
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Date from"
-msgstr ""
+msgstr "Desde"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_forecast_line__date_from
+#, fuzzy
 msgid "Date of the period start for this line"
-msgstr ""
+msgstr "Data de inicio do período para esta liña"
 
 #. module: project_forecast_line
 #: model:ir.model.fields.selection,name:project_forecast_line.selection__res_company__forecast_line_granularity__day
+#, fuzzy
 msgid "Day"
-msgstr ""
+msgstr "Día"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order__default_forecast_date_end
+#, fuzzy
 msgid "Default Forecast Date End"
-msgstr ""
+msgstr "Data de fin de previsión predeterminada"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order__default_forecast_date_start
+#, fuzzy
 msgid "Default Forecast Date Start"
-msgstr ""
+msgstr "Data de inicio de previsión predeterminada"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_role__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__display_name
@@ -177,41 +209,48 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__display_name
 #: model:ir.model.fields,field_description:project_forecast_line.field_resource_calendar_leaves__display_name
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_hr_employee
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__employee_id
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__employee_id
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Employee"
-msgstr ""
+msgstr "Empregado"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__employee_forecast_role_id
+#, fuzzy
 msgid "Employee Forecast Role"
-msgstr ""
+msgstr "Función de previsión dos empregados"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__employee_resource_consumption_ids
+#, fuzzy
 msgid "Employee Resource Consumption"
-msgstr ""
+msgstr "Consumo de recursos dos empregados"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__employee_resource_forecast_line_id
+#, fuzzy
 msgid "Employee Resource Forecast Line"
-msgstr ""
+msgstr "Liña de previsión de recursos para os empregados"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_hr_employee_forecast_role
+#, fuzzy
 msgid "Employee forecast role"
-msgstr ""
+msgstr "Función de previsión dos empregados"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_forecast_role
+#, fuzzy
 msgid "Employee role for task matching"
-msgstr ""
+msgstr "Función do empregado para a asignación de tarefas"
 
 #. module: project_forecast_line
 #: model:ir.actions.act_window,name:project_forecast_line.action_forecast_lines
@@ -223,92 +262,111 @@ msgstr ""
 #: model:ir.ui.menu,name:project_forecast_line.menu_forecast_line_consolidated
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.res_config_settings_view_form
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Forecast"
-msgstr ""
+msgstr "Previsión"
 
 #. module: project_forecast_line
 #: model:ir.actions.act_window,name:project_forecast_line.action_forecast_lines_consolidated
+#, fuzzy
 msgid "Forecast (Consolidated)"
-msgstr ""
+msgstr "Previsión (consolidada)"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_forecast_line__forecast_hours
+#, fuzzy
 msgid ""
 "Forecast (in hours). Forecast is positive for resources which add forecast, "
 "such as employees, and negative for things which consume forecast, such as "
 "holidays, sales, or tasks."
 msgstr ""
+"Previsión (en horas). A previsión é positiva para os recursos que engaden "
+"previsión, como os empregados, e negativa para os elementos que consomen "
+"previsión, como as vacacións, as vendas ou as tarefas."
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__forecast_date_end
+#, fuzzy
 msgid "Forecast Date End"
-msgstr ""
+msgstr "Data prevista de fin"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__forecast_date_start
+#, fuzzy
 msgid "Forecast Date Start"
-msgstr ""
+msgstr "Data prevista de inicio"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_res_company__forecast_line_granularity
 #: model:ir.model.fields,field_description:project_forecast_line.field_res_config_settings__forecast_line_granularity
+#, fuzzy
 msgid "Forecast Line Granularity"
-msgstr ""
+msgstr "Granularidade da liña de previsión"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_res_company__forecast_line_horizon
 #: model:ir.model.fields,field_description:project_forecast_line.field_res_config_settings__forecast_line_horizon
+#, fuzzy
 msgid "Forecast Line Horizon"
-msgstr ""
+msgstr "Horizonte da liña de previsión"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_project_stage__forecast_line_type
+#, fuzzy
 msgid "Forecast Line Type"
-msgstr ""
+msgstr "Tipo de liña de previsión"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_res_config_settings__group_forecast_line_on_quotation
+#, fuzzy
 msgid "Forecast Line on Quotations"
-msgstr ""
+msgstr "Liña de previsión nos orzamentos"
 
 #. module: project_forecast_line
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.res_config_settings_view_form
+#, fuzzy
 msgid "Forecast Management"
-msgstr ""
+msgstr "Xestión de previsións"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__forecast_recomputation_trigger
+#, fuzzy
 msgid "Forecast Recomputation Trigger"
-msgstr ""
+msgstr "Activación do novo cálculo de previsións"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_product_product__forecast_role_id
 #: model:ir.model.fields,field_description:project_forecast_line.field_product_template__forecast_role_id
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__forecast_role_id
+#, fuzzy
 msgid "Forecast Role"
-msgstr ""
+msgstr "Función de previsión"
 
 #. module: project_forecast_line
 #: model:ir.actions.act_window,name:project_forecast_line.action_forecast_roles
 #: model:ir.ui.menu,name:project_forecast_line.menu_forecast_role
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_employee_form
+#, fuzzy
 msgid "Forecast Roles"
-msgstr ""
+msgstr "Funcións de previsión"
 
 #. module: project_forecast_line
 #: model:ir.actions.server,name:project_forecast_line.cron_forecast_lines_ir_actions_server
+#, fuzzy
 msgid "Forecast recomputation"
-msgstr ""
+msgstr "Recálculo de previsións"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__forecast_role_id
+#, fuzzy
 msgid "Forecast role"
-msgstr ""
+msgstr "Función de previsión"
 
 #. module: project_forecast_line
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Group By"
-msgstr ""
+msgstr "Agrupar por"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__id
@@ -319,18 +377,21 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__id
 #: model:ir.model.fields,field_description:project_forecast_line.field_resource_calendar_leaves__id
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_hr_job
+#, fuzzy
 msgid "Job Position"
-msgstr ""
+msgstr "Posto de traballo"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__write_date
+#, fuzzy
 msgid "Last Updated On"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__write_uid
@@ -341,8 +402,9 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__write_uid
 #: model:ir.model.fields,field_description:project_forecast_line.field_resource_calendar_leaves__write_uid
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__write_date
@@ -352,186 +414,222 @@ msgstr ""
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_leave__write_date
 #: model:ir.model.fields,field_description:project_forecast_line.field_resource_calendar_leaves__write_date
 #: model:ir.model.fields,field_description:project_forecast_line.field_sale_order_line__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_forecast_line
 #. odoo-python
 #: code:addons/project_forecast_line/models/hr_leave.py:0
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__hr_leave_id
+#, fuzzy
 msgid "Leave"
-msgstr ""
+msgstr "Ausencia"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee__main_role_id
+#, fuzzy
 msgid "Main Role"
-msgstr ""
+msgstr "Función principal"
 
 #. module: project_forecast_line
 #: model:res.groups,name:project_forecast_line.group_forecast_line_on_quotation
+#, fuzzy
 msgid "Manage Forecast Dates on Quotations"
-msgstr ""
+msgstr "Xestionar as datas de previsión nos orzamentos"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__res_model
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Model"
-msgstr ""
+msgstr "Modelo"
 
 #. module: project_forecast_line
 #: model:ir.model.fields.selection,name:project_forecast_line.selection__res_company__forecast_line_granularity__month
+#, fuzzy
 msgid "Month"
-msgstr ""
+msgstr "Mes"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__name
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_role__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_res_company__forecast_line_horizon
 #: model:ir.model.fields,help:project_forecast_line.field_res_config_settings__forecast_line_horizon
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.res_config_settings_view_form
+#, fuzzy
 msgid "Number of month for the forecast planning"
-msgstr ""
+msgstr "Número de meses para a planificación de previsións"
 
 #. module: project_forecast_line
 #: model:project.project,name:project_forecast_line.software_project_1
+#, fuzzy
 msgid "Odoo implementation"
-msgstr ""
+msgstr "Implementación de Odoo"
 
 #. module: project_forecast_line
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.res_config_settings_view_form
+#, fuzzy
 msgid ""
 "Periodicity of the forecast that will be\n"
 "                                                    generated"
 msgstr ""
+"Periodicidade da previsión que se vai\n"
+"                                                    xerar"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_res_company__forecast_line_granularity
 #: model:ir.model.fields,help:project_forecast_line.field_res_config_settings__forecast_line_granularity
+#, fuzzy
 msgid "Periodicity of the forecast that will be generated"
-msgstr ""
+msgstr "Periodicidade da previsión que se xerará"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__forecast_date_planned_end
+#, fuzzy
 msgid "Planned end date"
-msgstr ""
+msgstr "Data de finalización prevista"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_project_task__forecast_date_planned_start
+#, fuzzy
 msgid "Planned start date"
-msgstr ""
+msgstr "Data de inicio prevista"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__project_id
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_forecast_line
 #: model:product.template,name:project_forecast_line.product_product_pm_product_template
+#, fuzzy
 msgid "Project Manager"
-msgstr ""
+msgstr "Xestor de proxecto"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_project_project_stage
+#, fuzzy
 msgid "Project Stage"
-msgstr ""
+msgstr "Etapa do proxecto"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__rate
+#, fuzzy
 msgid "Rate"
-msgstr ""
+msgstr "Taxa"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__res_id
+#, fuzzy
 msgid "Record ID"
-msgstr ""
+msgstr "ID de rexistro"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_resource_calendar_leaves
+#, fuzzy
 msgid "Resource Time Off Detail"
-msgstr ""
+msgstr "Detalle das ausencias do recurso"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee__role_ids
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__role_id
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_job__role_id
 #: model_terms:ir.ui.view,arch_db:project_forecast_line.view_forecast_line_search
+#, fuzzy
 msgid "Role"
-msgstr ""
+msgstr "Rol"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__sale_id
+#, fuzzy
 msgid "Sale"
-msgstr ""
+msgstr "Venda"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__sale_line_id
+#, fuzzy
 msgid "Sale line"
-msgstr ""
+msgstr "Liña de venda"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_sale_order
+#, fuzzy
 msgid "Sales Order"
-msgstr ""
+msgstr "Pedido de venda"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_hr_employee_forecast_role__sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: project_forecast_line
 #: model:ir.actions.act_window,name:project_forecast_line.forecast_config_settings_action
 #: model:ir.ui.menu,name:project_forecast_line.forecast_config_settings_menu_action
+#, fuzzy
 msgid "Settings"
-msgstr ""
+msgstr "Axustes"
 
 #. module: project_forecast_line
 #: model:product.template,name:project_forecast_line.product_product_dev_product_template
+#, fuzzy
 msgid "Software Developer"
-msgstr ""
+msgstr "Desenvolvedor de software"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_project_task
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__task_id
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: project_forecast_line
 #: model:project.project,label_tasks:project_forecast_line.software_project_1
+#, fuzzy
 msgid "Tasks"
-msgstr ""
+msgstr "Tarefas"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_project_task__forecast_recomputation_trigger
+#, fuzzy
 msgid "Technical field used to trigger the forecast recomputation"
-msgstr ""
+msgstr "Campo técnico utilizado para activar o novo cálculo das previsións"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_hr_leave
+#, fuzzy
 msgid "Time Off"
-msgstr ""
+msgstr "Ausencias"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,field_description:project_forecast_line.field_forecast_line__type
+#, fuzzy
 msgid "Type"
-msgstr ""
+msgstr "Tipo"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_project_task__display_name
+#, fuzzy
 msgid ""
 "Use these keywords in the title to set new tasks:\n"
 "\n"
@@ -542,25 +640,41 @@ msgid ""
 "\n"
 "        Make sure to use the right format and order e.g. Improve the configuration screen 5h #feature #v16 @Mitchell !"
 msgstr ""
+"Utilice estas palabras clave no título para establecer novas tarefas:\n"
+"\n"
+"        30h Asignar 30 horas á tarefa\n"
+"        #etiquetas Asignar etiquetas á tarefa\n"
+"        @usuario Asignar a tarefa a un usuario\n"
+"        ! Asignar prioridade alta á tarefa\n"
+"\n"
+"        Asegúrese de utilizar o formato e a orde correctos. Por exemplo: "
+"Mellorar a pantalla de configuración 5h #función #v16 @Mitchell!"
 
 #. module: project_forecast_line
 #: model:ir.model.fields.selection,name:project_forecast_line.selection__res_company__forecast_line_granularity__week
+#, fuzzy
 msgid "Week"
-msgstr ""
+msgstr "Semana"
 
 #. module: project_forecast_line
 #: model:ir.model,name:project_forecast_line.model_forecast_line_mixin
+#, fuzzy
 msgid "mixin for models which generate forecast lines"
-msgstr ""
+msgstr "mixin para modelos que xeran liñas de previsión"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_forecast_line__employee_resource_forecast_line_id
+#, fuzzy
 msgid ""
 "technical field giving the name of the resource "
 "(model=hr.employee.forecast.role) line for that employee and that period"
 msgstr ""
+"campo técnico que dá o nome da liña de recursos "
+"(model=hr.employee.forecast.role) para ese empregado e ese período"
 
 #. module: project_forecast_line
 #: model:ir.model.fields,help:project_forecast_line.field_project_project_stage__forecast_line_type
+#, fuzzy
 msgid "type of forecast lines created by the tasks of projects in that stage"
 msgstr ""
+"tipo de liñas de previsión creadas polas tarefas dos proxectos nesa etapa"
