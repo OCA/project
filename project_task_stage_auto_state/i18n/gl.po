@@ -6,131 +6,169 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_cancel_from_approved
+#, fuzzy
 msgid "Allow Cancel from Approved"
-msgstr ""
+msgstr "Permitir cancelar desde Aprobado"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_cancel_from_changes_requested
+#, fuzzy
 msgid "Allow Cancel from Changes Requested"
-msgstr ""
+msgstr "Permitir cancelar desde Cambios solicitados"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_cancel_from_in_progress
+#, fuzzy
 msgid "Allow Cancel from In Progress"
-msgstr ""
+msgstr "Permitir cancelar desde En curso"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_cancel_from_waiting
+#, fuzzy
 msgid "Allow Cancel from Waiting"
-msgstr ""
+msgstr "Permitir cancelar desde En espera"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_done_from_approved
+#, fuzzy
 msgid "Allow Done from Approved"
-msgstr ""
+msgstr "Permitir marcar como feito desde Aprobado"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_done_from_changes_requested
+#, fuzzy
 msgid "Allow Done from Changes Requested"
-msgstr ""
+msgstr "Permitir marcar como feito desde Cambios solicitados"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_done_from_in_progress
+#, fuzzy
 msgid "Allow Done from In Progress"
-msgstr ""
+msgstr "Permitir marcar como feito desde En curso"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__allow_done_from_waiting
+#, fuzzy
 msgid "Allow Done from Waiting"
-msgstr ""
+msgstr "Permitir marcar como feito desde En espera"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.constraint,message:project_task_stage_auto_state.constraint_project_task_type_check_auto_cancel_days
+#, fuzzy
 msgid "Auto Cancel days must be non-negative."
-msgstr ""
+msgstr "Os días de cancelación automática deben ser non negativos."
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.constraint,message:project_task_stage_auto_state.constraint_project_task_type_check_auto_done_days
+#, fuzzy
 msgid "Auto Done days must be non-negative."
-msgstr ""
+msgstr "Os días de finalización automática deben ser non negativos."
 
 #. module: project_task_stage_auto_state
 #: model_terms:ir.ui.view,arch_db:project_task_stage_auto_state.project_task_type_form_view_inherit
+#, fuzzy
 msgid "Auto-Cancel"
-msgstr ""
+msgstr "Cancelación automática"
 
 #. module: project_task_stage_auto_state
 #: model_terms:ir.ui.view,arch_db:project_task_stage_auto_state.project_task_type_form_view_inherit
+#, fuzzy
 msgid "Auto-Done"
-msgstr ""
+msgstr "Finalización automática"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__auto_cancel_days
+#, fuzzy
 msgid "Auto-cancel after days"
-msgstr ""
+msgstr "Cancelar automaticamente despois de días"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,field_description:project_task_stage_auto_state.field_project_task_type__auto_done_days
+#, fuzzy
 msgid "Auto-mark as done after days"
-msgstr ""
+msgstr "Marcar automaticamente como feito despois de días"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,help:project_task_stage_auto_state.field_project_task_type__auto_cancel_days
+#, fuzzy
 msgid ""
 "Automatically cancel tasks after staying in this stage for the specified "
 "number of days. Set to 0 to disable this feature."
 msgstr ""
+"Cancelar automaticamente as tarefas despois de permanecer nesta etapa "
+"durante o número de días especificado. Estableza en 0 para desactivar esta "
+"funcionalidade."
 
 #. module: project_task_stage_auto_state
 #: model:ir.model.fields,help:project_task_stage_auto_state.field_project_task_type__auto_done_days
+#, fuzzy
 msgid ""
 "Automatically mark tasks as done after staying in this stage for the "
 "specified number of days. Set to 0 to disable this feature."
 msgstr ""
+"Marcar automaticamente as tarefas como feitas despois de permanecer nesta "
+"etapa durante o número de días especificado. Estableza en 0 para desactivar "
+"esta funcionalidade."
 
 #. module: project_task_stage_auto_state
 #: model:ir.actions.server,name:project_task_stage_auto_state.ir_cron_auto_change_task_state_ir_actions_server
+#, fuzzy
 msgid "Project: Auto-change task state by stage"
-msgstr ""
+msgstr "Proxecto: Cambiar automaticamente o estado das tarefas por etapa"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model,name:project_task_stage_auto_state.model_project_task
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: project_task_stage_auto_state
 #: model:ir.model,name:project_task_stage_auto_state.model_project_task_type
+#, fuzzy
 msgid "Task Stage"
-msgstr ""
+msgstr "Etapa da tarefa"
 
 #. module: project_task_stage_auto_state
 #. odoo-python
 #: code:addons/project_task_stage_auto_state/models/project_task.py:0
+#, fuzzy
 msgid "Task automatically %(mode)s after %(days)i days in stage '%(stage)s'."
 msgstr ""
+"Tarefa automaticamente %(mode)s despois de %(days)i días na etapa '%(stage)"
+"s'."
 
 #. module: project_task_stage_auto_state
 #. odoo-python
 #: code:addons/project_task_stage_auto_state/models/project_task_type.py:0
+#, fuzzy
 msgid ""
 "When 'Auto-cancel after days' is set for stage '%(stage)s', at least one "
 "state must be selected to allow auto-cancel."
 msgstr ""
+"Cando 'Auto-cancelar despois de días' está establecido para a etapa '%(stage)"
+"s', débese seleccionar polo menos un estado para permitir a cancelación "
+"automática."
 
 #. module: project_task_stage_auto_state
 #. odoo-python
 #: code:addons/project_task_stage_auto_state/models/project_task_type.py:0
+#, fuzzy
 msgid ""
 "When 'Auto-mark as done after days' is set for stage '%(stage)s', at least "
 "one state must be selected to allow marking as done."
 msgstr ""
+"Cando 'Marcar automaticamente como feita despois de días' está establecido "
+"para a etapa '%(stage)s', débese seleccionar polo menos un estado para "
+"permitir marcar como feita."
