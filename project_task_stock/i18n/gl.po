@@ -6,342 +6,410 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__allow_moves_action_assign
+#, fuzzy
 msgid "Allow Moves Action Assign"
-msgstr ""
+msgstr "Permitir movementos: acción de asignar"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__allow_moves_action_confirm
+#, fuzzy
 msgid "Allow Moves Action Confirm"
-msgstr ""
+msgstr "Permitir movementos: acción de confirmar"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__unreserve_visible
+#, fuzzy
 msgid "Allowed to Unreserve Inventory"
-msgstr ""
+msgstr "Permitir anular a reserva de inventario"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__analytic_distribution
+#, fuzzy
 msgid "Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica"
 
 #. module: project_task_stock
 #: model:ir.model,name:project_task_stock.model_account_analytic_line
+#, fuzzy
 msgid "Analytic Line"
-msgstr ""
+msgstr "Liña analítica"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_stock_move__analytic_line_ids
+#, fuzzy
 msgid "Analytic Lines"
-msgstr ""
+msgstr "Liñas analíticas"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__analytic_precision
+#, fuzzy
 msgid "Analytic Precision"
-msgstr ""
+msgstr "Precisión analítica"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_stock_move_raw_list
+#, fuzzy
 msgid "Are you sure you want to proceed?"
-msgstr ""
+msgstr "Está seguro de que quere continuar?"
 
 #. module: project_task_stock
 #: model:ir.model.fields.selection,name:project_task_stock.selection__project_task__stock_state__assigned
+#, fuzzy
 msgid "Assigned"
-msgstr ""
+msgstr "Asignado"
 
 #. module: project_task_stock
 #: model:ir.model.fields.selection,name:project_task_stock.selection__project_task__stock_state__cancel
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_stock_move_raw_list
+#, fuzzy
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Cancel Materials"
-msgstr ""
+msgstr "Cancelar materiais"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Check availability materials"
-msgstr ""
+msgstr "Consultar a dispoñibilidade dos materiais"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Confirm materials"
-msgstr ""
+msgstr "Confirmar materiais"
 
 #. module: project_task_stock
 #: model:ir.model.fields.selection,name:project_task_stock.selection__project_task__stock_state__confirmed
+#, fuzzy
 msgid "Confirmed"
-msgstr ""
+msgstr "Confirmado"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_stock_move_raw_list
+#, fuzzy
 msgid "Consumed"
-msgstr ""
+msgstr "Consumido"
 
 #. module: project_task_stock
 #: model:ir.model.fields,help:project_task_stock.field_project_project__location_id
+#, fuzzy
 msgid "Default location from which materials are consumed."
-msgstr ""
+msgstr "Localización predeterminada desde a que se consomen os materiais."
 
 #. module: project_task_stock
 #: model:ir.model.fields,help:project_task_stock.field_project_project__location_dest_id
+#, fuzzy
 msgid "Default location to which materials are consumed."
-msgstr ""
+msgstr "Localización predeterminada na que se consomen os materiais."
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_project__location_dest_id
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__location_dest_id
+#, fuzzy
 msgid "Destination Location"
-msgstr ""
+msgstr "Localización de destino"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__distribution_analytic_account_ids
+#, fuzzy
 msgid "Distribution Analytic Account"
-msgstr ""
+msgstr "Conta analítica de distribución"
 
 #. module: project_task_stock
 #: model:ir.model.fields.selection,name:project_task_stock.selection__project_task__stock_state__done
+#, fuzzy
 msgid "Done"
-msgstr ""
+msgstr "Feito"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__done_stock_moves
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task_type__done_stock_moves
+#, fuzzy
 msgid "Done Stock Moves"
-msgstr ""
+msgstr "Movementos de existencias feitos"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_stock_move_raw_list
+#, fuzzy
 msgid "Forecasted Report"
-msgstr ""
+msgstr "Informe prognosticado"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__group_id
+#, fuzzy
 msgid "Group"
-msgstr ""
+msgstr "Grupo"
 
 #. module: project_task_stock
 #: model:ir.model.fields,help:project_task_stock.field_project_task__done_stock_moves
 #: model:ir.model.fields,help:project_task_stock.field_project_task_type__done_stock_moves
+#, fuzzy
 msgid ""
 "If you check this box, when a task is in this state, you will not be able to"
 " add more stock moves but they can be viewed."
 msgstr ""
+"Se marca esta caixa, cando unha tarefa estea neste estado, non se poderán "
+"engadir máis movementos de existencias, pero poderanse ver."
 
 #. module: project_task_stock
 #: model:ir.model.fields,help:project_task_stock.field_project_task__use_stock_moves
 #: model:ir.model.fields,help:project_task_stock.field_project_task_type__use_stock_moves
+#, fuzzy
 msgid ""
 "If you mark this check, when a task goes to this state, it will use stock "
 "moves"
 msgstr ""
+"Se marca esta caixa, cando unha tarefa pasa a esta etapa, poderanse utilizar "
+"movementos de existencias"
 
 #. module: project_task_stock
 #: model:ir.actions.act_window,name:project_task_stock.action_project_task_moves
+#, fuzzy
 msgid "Inventory Moves"
-msgstr ""
+msgstr "Movementos de inventario"
 
 #. module: project_task_stock
 #. odoo-python
 #: code:addons/project_task_stock/models/project_task.py:0
+#, fuzzy
 msgid "It is not possible to change this with reserved movements in tasks."
-msgstr ""
+msgstr "Non é posible cambiar isto con movementos reservados nas tarefas."
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Lock"
-msgstr ""
+msgstr "Bloquear"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__stock_analytic_account_id
+#, fuzzy
 msgid "Move Analytic Account"
-msgstr ""
+msgstr "Movemento de conta analítica"
 
 #. module: project_task_stock
 #: model:ir.model.fields,help:project_task_stock.field_project_task__stock_analytic_account_id
+#, fuzzy
 msgid "Move created will be assigned to this analytic account"
-msgstr ""
+msgstr "O movemento creado asignarase a esta conta analítica"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_project__picking_type_id
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__picking_type_id
+#, fuzzy
 msgid "Operation Type"
-msgstr ""
+msgstr "Tipo de operación"
 
 #. module: project_task_stock
 #: model:ir.model.fields.selection,name:project_task_stock.selection__project_task__stock_state__pending
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Product Moves"
-msgstr ""
+msgstr "Movementos de produto"
 
 #. module: project_task_stock
 #: model:ir.model,name:project_task_stock.model_stock_move_line
+#, fuzzy
 msgid "Product Moves (Stock Move Line)"
-msgstr ""
+msgstr "Movementos de produto (liña de movemento de existencias)"
 
 #. module: project_task_stock
 #: model:ir.model,name:project_task_stock.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_account_analytic_line__stock_task_id
+#, fuzzy
 msgid "Project Task"
-msgstr ""
+msgstr "Tarefa de proxecto"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_stock_move__task_id
+#, fuzzy
 msgid "Related Task"
-msgstr ""
+msgstr "Tarefa relacionada"
 
 #. module: project_task_stock
 #. odoo-python
 #: code:addons/project_task_stock/models/project_task.py:0
 #: model:ir.model,name:project_task_stock.model_stock_scrap
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Scrap"
-msgstr ""
+msgstr "Refugar"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__scrap_count
+#, fuzzy
 msgid "Scrap Move"
-msgstr ""
+msgstr "Movemento de refugallo"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__scrap_ids
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Scraps"
-msgstr ""
+msgstr "Refugallos"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_stock_move__show_cancel_button_in_task
+#, fuzzy
 msgid "Show Cancel Button In Task"
-msgstr ""
+msgstr "Mostrar o botón Cancelar na tarefa"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_project__location_id
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__location_id
+#, fuzzy
 msgid "Source Location"
-msgstr ""
+msgstr "Localización de orixe"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.edit_project
+#, fuzzy
 msgid "Stock"
-msgstr ""
+msgstr "Existencias"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_project__stock_analytic_date
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__stock_analytic_date
+#, fuzzy
 msgid "Stock Analytic Date"
-msgstr ""
+msgstr "Data analítica de existencias"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__stock_analytic_distribution
+#, fuzzy
 msgid "Stock Analytic Distribution"
-msgstr ""
+msgstr "Distribución analítica de existencias"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__stock_analytic_line_ids
+#, fuzzy
 msgid "Stock Analytic Lines"
-msgstr ""
+msgstr "Liñas analíticas de existencias"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Stock Info"
-msgstr ""
+msgstr "Información de existencias"
 
 #. module: project_task_stock
 #: model:ir.model,name:project_task_stock.model_stock_move
 #: model:ir.model.fields,field_description:project_task_stock.field_account_analytic_line__stock_move_id
+#, fuzzy
 msgid "Stock Move"
-msgstr ""
+msgstr "Movemento de existencias"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__move_ids
+#, fuzzy
 msgid "Stock Moves"
-msgstr ""
+msgstr "Movementos de existencias"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__stock_moves_is_locked
+#, fuzzy
 msgid "Stock Moves Is Locked"
-msgstr ""
+msgstr "Os movementos de existencias están bloqueados"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__stock_state
+#, fuzzy
 msgid "Stock State"
-msgstr ""
+msgstr "Estado das existencias"
 
 #. module: project_task_stock
 #: model:ir.model,name:project_task_stock.model_project_task
 #: model:ir.model.fields,field_description:project_task_stock.field_stock_move_line__task_id
 #: model:ir.model.fields,field_description:project_task_stock.field_stock_scrap__task_id
+#, fuzzy
 msgid "Task"
-msgstr ""
+msgstr "Tarefa"
 
 #. module: project_task_stock
 #: model:ir.model,name:project_task_stock.model_project_task_type
+#, fuzzy
 msgid "Task Stage"
-msgstr ""
+msgstr "Etapa da tarefa"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_stock_move__raw_material_task_id
+#, fuzzy
 msgid "Task for material"
-msgstr ""
+msgstr "Materiais usados na tarefa"
 
 #. module: project_task_stock
 #: model:project.project,name:project_task_stock.project_project_tm_test
 #: model:stock.picking.type,name:project_task_stock.stock_picking_type_tm_test
+#, fuzzy
 msgid "Task material"
-msgstr ""
+msgstr "Material de traballo"
 
 #. module: project_task_stock
 #: model:project.project,label_tasks:project_task_stock.project_project_tm_test
+#, fuzzy
 msgid "Tasks"
-msgstr ""
+msgstr "Tarefas"
 
 #. module: project_task_stock
 #: model:ir.model.fields,help:project_task_stock.field_project_task__unreserve_visible
+#, fuzzy
 msgid "Technical field to check when we can unreserve"
-msgstr ""
+msgstr "Campo técnico para verificar cando podemos cancelar a reserva"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_stock_move_raw_list
+#, fuzzy
 msgid "To Consume"
-msgstr ""
+msgstr "A consumir"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Transfer Materials"
-msgstr ""
+msgstr "Transferir materiais"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Unlock"
-msgstr ""
+msgstr "Desbloquear"
 
 #. module: project_task_stock
 #: model_terms:ir.ui.view,arch_db:project_task_stock.view_task_form2
+#, fuzzy
 msgid "Unreserve"
-msgstr ""
+msgstr "Anular reserva"
 
 #. module: project_task_stock
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task__use_stock_moves
 #: model:ir.model.fields,field_description:project_task_stock.field_project_task_type__use_stock_moves
+#, fuzzy
 msgid "Use Stock Moves"
-msgstr ""
+msgstr "Usar movementos de existencias"
