@@ -6,13 +6,15 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_milestone_status
 #. odoo-python
@@ -24,39 +26,50 @@ msgstr ""
 #. odoo-python
 #: code:addons/project_milestone_status/models/project.py:0
 #: model:ir.model.fields,field_description:project_milestone_status.field_project_milestone__dedication
+#, fuzzy
 msgid "Dedication"
-msgstr ""
+msgstr "Dedicación"
 
 #. module: project_milestone_status
 #. odoo-python
 #: code:addons/project_milestone_status/models/project.py:0
 #: model:ir.model.fields,field_description:project_milestone_status.field_project_milestone__execution
+#, fuzzy
 msgid "Execution"
-msgstr ""
+msgstr "Execución"
 
 #. module: project_milestone_status
 #: model_terms:ir.actions.act_window,help:project_milestone_status.act_excuted_project_task
+#, fuzzy
 msgid ""
 "Keep track of the progress of your tasks from creation to completion.<br>\n"
 "                Collaborate efficiently by chatting in real-time or via email."
 msgstr ""
+"Lleve seguimento do progreso das súas tarefas desde a súa creación ata a súa "
+"finalización.<br>\n"
+"                Chatee en tempo real ou por correo electrónico para "
+"colaborar de forma eficiente."
 
 #. module: project_milestone_status
 #: model_terms:ir.actions.act_window,help:project_milestone_status.act_excuted_project_task
+#, fuzzy
 msgid "No tasks found. Let's create one!"
-msgstr ""
+msgstr "Non se atoparon tarefas. Creemos unha!"
 
 #. module: project_milestone_status
 #: model:ir.model,name:project_milestone_status.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_milestone_status
 #: model:ir.model,name:project_milestone_status.model_project_milestone
+#, fuzzy
 msgid "Project Milestone"
-msgstr ""
+msgstr "Fito de proxecto"
 
 #. module: project_milestone_status
 #: model:ir.actions.act_window,name:project_milestone_status.act_excuted_project_task
+#, fuzzy
 msgid "Tasks"
-msgstr ""
+msgstr "Tarefas"
