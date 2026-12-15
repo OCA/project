@@ -1,0 +1,25 @@
+<odoo>
+    <record id="project_buttom_kanban_view" model="ir.ui.view">
+        <field name="name">project.project.kanban</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_kanban" />
+        <field name="arch" type="xml">
+            <xpath
+                expr="//span[t[@t-esc='record.display_name.value']]"
+                position="before"
+            >
+                <span class="o_text_overflow" t-att-title="record.display_name.value">
+                    <a type="open">
+                        <field name="display_name" />
+                    </a>
+                </span>
+            </xpath>
+            <xpath
+                expr="//span[t[@t-esc='record.display_name.value']]"
+                position="attributes"
+            >
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
