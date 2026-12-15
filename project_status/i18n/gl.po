@@ -6,29 +6,39 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:46+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: project_status
 #: model:project.status,description:project_status.project_status_in_progress
+#, fuzzy
 msgid ""
 "\n"
 "            Project is currently initiated and being worked.\n"
 "        "
 msgstr ""
+"\n"
+"            O proxecto está actualmente iniciado e en execución.\n"
+"        "
 
 #. module: project_status
 #: model:project.status,description:project_status.project_status_pending
+#, fuzzy
 msgid ""
 "\n"
 "            Project is new and being built. Has not been started yet.\n"
 "        "
 msgstr ""
+"\n"
+"            O proxecto é novo e está en construción. Aínda non comezou.\n"
+"        "
 
 #. module: project_status
 #: model_terms:ir.ui.view,arch_db:project_status.project_view_kanban
@@ -42,118 +52,141 @@ msgstr ""
 
 #. module: project_status
 #: model_terms:ir.ui.view,arch_db:project_status.view_project_project_filter
+#, fuzzy
 msgid "Closed"
-msgstr ""
+msgstr "Pechado"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__company_id
+#, fuzzy
 msgid "Company"
-msgstr ""
+msgstr "Empresa"
 
 #. module: project_status
 #: model:project.status,name:project_status.project_status_complete
+#, fuzzy
 msgid "Complete"
-msgstr ""
+msgstr "Completar"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__description
+#, fuzzy
 msgid "Description"
-msgstr ""
+msgstr "Descrición"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__fold
+#, fuzzy
 msgid "Folded"
-msgstr ""
+msgstr "Pregado"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: project_status
 #: model:project.status,name:project_status.project_status_in_progress
+#, fuzzy
 msgid "In Progress"
-msgstr ""
+msgstr "En curso"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__is_closed
+#, fuzzy
 msgid "Is Closed Status"
-msgstr ""
+msgstr "É estado pechado"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__name
+#, fuzzy
 msgid "Name"
-msgstr ""
+msgstr "Nome"
 
 #. module: project_status
 #: model_terms:ir.ui.view,arch_db:project_status.view_project_project_filter
+#, fuzzy
 msgid "Not Closed"
-msgstr ""
+msgstr "Non pechado"
 
 #. module: project_status
 #: model:project.status,name:project_status.project_status_pending
+#, fuzzy
 msgid "Pending"
-msgstr ""
+msgstr "Pendente"
 
 #. module: project_status
 #: model:ir.model,name:project_status.model_project_project
+#, fuzzy
 msgid "Project"
-msgstr ""
+msgstr "Proxecto"
 
 #. module: project_status
 #: model:ir.model,name:project_status.model_project_status
 #: model:ir.model.fields,field_description:project_status.field_project_project__project_status
+#, fuzzy
 msgid "Project Status"
-msgstr ""
+msgstr "Estado do proxecto"
 
 #. module: project_status
 #: model:ir.actions.act_window,name:project_status.project_status_action
 #: model:ir.ui.menu,name:project_status.project_status_menu
+#, fuzzy
 msgid "Project Statuses"
-msgstr ""
+msgstr "Estados do proxecto"
 
 #. module: project_status
 #: model:project.status,description:project_status.project_status_complete
+#, fuzzy
 msgid "Project has been completed."
-msgstr ""
+msgstr "O proxecto completouse."
 
 #. module: project_status
 #: model:ir.model.fields,field_description:project_status.field_project_status__status_sequence
+#, fuzzy
 msgid "Sequence"
-msgstr ""
+msgstr "Secuencia"
 
 #. module: project_status
 #: model:ir.model.fields,help:project_status.field_project_status__is_closed
+#, fuzzy
 msgid "Specify if this is a closing status."
-msgstr ""
+msgstr "Especifique se este é un estado de peche."
 
 #. module: project_status
 #: model_terms:ir.ui.view,arch_db:project_status.project_project_view_form_simplified
 #: model_terms:ir.ui.view,arch_db:project_status.view_project_project_filter
+#, fuzzy
 msgid "Status"
-msgstr ""
+msgstr "Estado"
