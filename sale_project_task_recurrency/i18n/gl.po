@@ -6,246 +6,292 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 21:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_repeat_number
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_repeat_number
+#, fuzzy
 msgid "# Repeats"
-msgstr ""
+msgstr "# Repeticións"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__4
+#, fuzzy
 msgid "April"
-msgstr ""
+msgstr "Abril"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__8
+#, fuzzy
 msgid "August"
-msgstr ""
+msgstr "Agosto"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_start_date_method__current_date
+#, fuzzy
 msgid "Current date"
-msgstr ""
+msgstr "Data actual"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_unit__day
+#, fuzzy
 msgid "Days"
-msgstr ""
+msgstr "Días"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__12
+#, fuzzy
 msgid "December"
-msgstr ""
+msgstr "Decembro"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_repeat_until
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_repeat_until
+#, fuzzy
 msgid "End Date"
-msgstr ""
+msgstr "Data de finalización"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_start_date_method__end_this
+#, fuzzy
 msgid "End of current period"
-msgstr ""
+msgstr "Fin deste período"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_start_date_method__end_next
+#, fuzzy
 msgid "End of next period"
-msgstr ""
+msgstr "Fin do seguinte período"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__2
+#, fuzzy
 msgid "February"
-msgstr ""
+msgstr "Febreiro"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_semester__5
+#, fuzzy
 msgid "Fifth month"
-msgstr ""
+msgstr "Quinto mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_quarter__1
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_semester__1
+#, fuzzy
 msgid "First month"
-msgstr ""
+msgstr "Primeiro mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_force_month
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_force_month
+#, fuzzy
 msgid "Force Month"
-msgstr ""
+msgstr "Forzar mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_force_month_quarter
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_force_month_quarter
+#, fuzzy
 msgid "Force Month Quarter"
-msgstr ""
+msgstr "Forzar trimestre do mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_force_month_semester
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_force_month_semester
+#, fuzzy
 msgid "Force Month Semester"
-msgstr ""
+msgstr "Forzar semestre do mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,help:sale_project_task_recurrency.field_product_product__task_force_month_quarter
 #: model:ir.model.fields,help:sale_project_task_recurrency.field_product_template__task_force_month_quarter
+#, fuzzy
 msgid "Force the month to be used inside the quarter"
-msgstr ""
+msgstr "Forzar o mes usado no trimestre"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,help:sale_project_task_recurrency.field_product_product__task_force_month_semester
 #: model:ir.model.fields,help:sale_project_task_recurrency.field_product_template__task_force_month_semester
+#, fuzzy
 msgid "Force the month to be used inside the semester"
-msgstr ""
+msgstr "Forzar o mes usado no semestre"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_type__forever
+#, fuzzy
 msgid "Forever"
-msgstr ""
+msgstr "Para sempre"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_semester__4
+#, fuzzy
 msgid "Fourth month"
-msgstr ""
+msgstr "Cuarto mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__recurring_task
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__recurring_task
+#, fuzzy
 msgid "Is recurring task?"
-msgstr ""
+msgstr "É unha tarefa recorrente?"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__1
+#, fuzzy
 msgid "January"
-msgstr ""
+msgstr "Xaneiro"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__7
+#, fuzzy
 msgid "July"
-msgstr ""
+msgstr "Xullo"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__6
+#, fuzzy
 msgid "June"
-msgstr ""
+msgstr "Xuño"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__3
+#, fuzzy
 msgid "March"
-msgstr ""
+msgstr "Marzo"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__5
+#, fuzzy
 msgid "May"
-msgstr ""
+msgstr "Maio"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_unit__month
+#, fuzzy
 msgid "Months"
-msgstr ""
+msgstr "Meses"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__11
+#, fuzzy
 msgid "November"
-msgstr ""
+msgstr "Novembro"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__10
+#, fuzzy
 msgid "October"
-msgstr ""
+msgstr "Outubro"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model,name:sale_project_task_recurrency.model_product_template
+#, fuzzy
 msgid "Product"
-msgstr ""
+msgstr "Produto"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model,name:sale_project_task_recurrency.model_product_product
+#, fuzzy
 msgid "Product Variant"
-msgstr ""
+msgstr "Variante de produto"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_unit__quarter
+#, fuzzy
 msgid "Quarters"
-msgstr ""
+msgstr "Trimestres"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_type__repeat
+#, fuzzy
 msgid "Repeat"
-msgstr ""
+msgstr "Repetir"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_repeat_interval
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_repeat_interval
+#, fuzzy
 msgid "Repeat Every"
-msgstr ""
+msgstr "Repetir cada"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model,name:sale_project_task_recurrency.model_sale_order_line
+#, fuzzy
 msgid "Sales Order Line"
-msgstr ""
+msgstr "Liña de pedido de venda"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_quarter__2
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_semester__2
+#, fuzzy
 msgid "Second month"
-msgstr ""
+msgstr "Segundo mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_unit__semester
+#, fuzzy
 msgid "Semesters"
-msgstr ""
+msgstr "Semestres"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month__9
+#, fuzzy
 msgid "September"
-msgstr ""
+msgstr "Setembro"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_semester__6
+#, fuzzy
 msgid "Sixth month"
-msgstr ""
+msgstr "Sexto mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_start_date_method
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_start_date_method
+#, fuzzy
 msgid "Start Date Method"
-msgstr ""
+msgstr "Método da data de inicio"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_start_date_method__start_this
+#, fuzzy
 msgid "Start of current period"
-msgstr ""
+msgstr "Inicio do período actual"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_start_date_method__start_next
+#, fuzzy
 msgid "Start of next period"
-msgstr ""
+msgstr "Inicio do seguinte período"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_repeat_unit
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_repeat_unit
+#, fuzzy
 msgid "Task Repeat Unit"
-msgstr ""
+msgstr "Repetir a tarefa ata"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_quarter__3
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_force_month_semester__3
+#, fuzzy
 msgid "Third month"
-msgstr ""
+msgstr "Tercer mes"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,help:sale_project_task_recurrency.field_product_product__task_start_date_method
 #: model:ir.model.fields,help:sale_project_task_recurrency.field_product_template__task_start_date_method
+#, fuzzy
 msgid ""
 "This field allows to define how the start date of the task will\n"
 "        be calculated:\n"
@@ -265,20 +311,42 @@ msgid ""
 "        and the period selected is 'Year(s)' the start date will be 2025/12/31.\n"
 "        "
 msgstr ""
+"Este campo permite definir como se calculará a data de inicio da tarefa:\n"
+"- Data actual: A data de inicio será a data actual.  \n"
+"- Inicio do período actual: A data de inicio será o primeiro día do período "
+"actual seleccionado. \n"
+"\tExemplo: Se estamos en 27/08/2024 e o período seleccionado é 'Ano(s)', a "
+"data de inicio será 01/01/2024.  \n"
+"- Fin do período actual: A data de inicio será o último día do período "
+"actual seleccionado. \n"
+"\tExemplo: Se estamos en 27/08/2024 e o período seleccionado é 'Ano(s)', a "
+"data de inicio será 31/12/2024.  \n"
+"- Inicio do próximo período: A data de inicio será o primeiro día do próximo "
+"período seleccionado. \n"
+"\tExemplo: Se estamos en 27/08/2024 e o período seleccionado é 'Ano(s)', a "
+"data de inicio será 01/01/2025.  \n"
+"- Fin do próximo período: A data de inicio será o último día do próximo "
+"período seleccionado. \n"
+"\tExemplo: Se estamos en 27/08/2024 e o período seleccionado é 'Ano(s)', a "
+"data de inicio será 31/12/2025.\n"
+"        "
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_product__task_repeat_type
 #: model:ir.model.fields,field_description:sale_project_task_recurrency.field_product_template__task_repeat_type
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_type__until
+#, fuzzy
 msgid "Until"
-msgstr ""
+msgstr "Ata"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_unit__week
+#, fuzzy
 msgid "Weeks"
-msgstr ""
+msgstr "Semanas"
 
 #. module: sale_project_task_recurrency
 #: model:ir.model.fields.selection,name:sale_project_task_recurrency.selection__product_template__task_repeat_unit__year
+#, fuzzy
 msgid "Years"
-msgstr ""
+msgstr "Anos"
