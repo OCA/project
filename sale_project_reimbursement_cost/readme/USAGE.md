@@ -14,10 +14,10 @@
 - In the invoice line, set the analytic distribution with the analytic account for the project.
 - Confirm the bill, and a new line will be added to the sale order with the reimbursement cost.
 - While the provision has a remaining amount, a new line will be added to the sale order with the product for Provisions, but with a negative quantity.
-
+- Create and confirm the customer invoice from the sales order. Uncheck `Invoice Overages` if available.
 
 **Project status dashboard**:
 
 - Go to `Project > Projects`.
 - Search for the respective project.
-- In the Kanban view, click the top-right icon to display project settings, then click `Reporting / Project Updates`.
+- In the Kanban view, click the top-right icon to display project settings and click Dashboard tab.

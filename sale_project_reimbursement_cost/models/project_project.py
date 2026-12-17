@@ -38,7 +38,7 @@ class ProjectProject(models.Model):
             item = dict(
                 {
                     "id": line.id,
-                    "name": line.display_name,
+                    "name": line.label,
                     "date": format_date(self.env, line.order_id.date_order),
                     "amount": -line.untaxed_amount_to_invoice,
                 },

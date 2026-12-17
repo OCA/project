@@ -8,11 +8,11 @@
             ref="sale_project.product_template_form_view_invoice_policy_inherit_sale_project"
         />
         <field name="arch" type="xml">
-            <xpath expr="//field[@name='expense_policy']" position="after">
+            <xpath expr="//field[@name='reinvoice_policy']" position="after">
                 <field
                     name="provision_product_id"
-                    invisible="type != 'service' or expense_policy not in ('cost', 'sales_price')"
-                    required="type == 'service' and expense_policy in ('cost', 'sales_price')"
+                    invisible="type != 'service' or reinvoice_policy not in ('cost', 'sales_price')"
+                    required="type == 'service' and reinvoice_policy in ('cost', 'sales_price')"
                     groups="analytic.group_analytic_accounting"
                 />
             </xpath>

@@ -3,7 +3,7 @@
 
     <t
         t-name="sale_project_reimbursement_cost.ProjectRightSidePanel"
-        t-inherit="project.ProjectRightSidePanel"
+        t-inherit="project_dashboard.ProjectRightSidePanel"
         t-inherit-mode="extension"
     >
         <xpath
@@ -12,7 +12,7 @@
         >
             <ProjectRightSidePanelSection
                 name="'provisions'"
-                show="state.data.provision_items?.data?.length &gt; 0"
+                show="this.state.data.provision_items?.data?.length &gt; 0"
                 dataClassName="'py-3'"
             >
                 <t t-set-slot="title">
@@ -29,7 +29,7 @@
                     </thead>
                     <tbody>
                         <tr
-                            t-foreach="state.data.provision_items.data"
+                            t-foreach="this.state.data.provision_items.data"
                             t-as="provision_item"
                             t-key="provision_item.id"
                         >
@@ -51,7 +51,7 @@
                                 <t t-out="provision_item.date" />
                             </td>
                             <td class="text-end align-middle">
-                                <t t-out="formatMonetary(provision_item.amount)" />
+                                <t t-out="this.formatMonetary(provision_item.amount)" />
                             </td>
                         </tr>
                     </tbody>
@@ -60,7 +60,7 @@
                             <td>Total</td>
                             <td />
                             <td class="text-end">
-                                <t t-out="formatMonetary(total_provision)" />
+                                <t t-out="this.formatMonetary(total_provision)" />
                             </td>
                         </tr>
                     </tfoot>

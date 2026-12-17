@@ -2,15 +2,12 @@
 # License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl.html).
 {
     "name": "Sale project reimbursement cost",
-    "version": "18.0.1.0.0",
-    "summary": """Display provisions and reimbursement costs
-        in the Project Updates dashboard.""",
+    "version": "20.0.1.0.0",
+    "summary": "Display provisions and reimbursement costs in the Project dashboard.",
     "author": "Tecnativa,Odoo Community Association (OCA)",
     "website": "https://github.com/OCA/project",
     "category": "Sales",
-    "depends": [
-        "sale_project",
-    ],
+    "depends": ["sale_project", "project_dashboard"],
     "data": ["views/product_template_views.xml", "views/sale_order_line_views.xml"],
     "demo": ["demo/product_demo.xml"],
     "assets": {

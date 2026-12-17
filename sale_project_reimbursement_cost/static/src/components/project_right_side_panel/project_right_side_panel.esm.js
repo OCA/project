@@ -1,6 +1,4 @@
-/** @odoo-module */
-
-import {ProjectRightSidePanel} from "@project/components/project_right_side_panel/project_right_side_panel";
+import {ProjectRightSidePanel} from "@project_dashboard/project_dashboard/project_right_side_panel.esm";
 import {patch} from "@web/core/utils/patch";
 
 patch(ProjectRightSidePanel.prototype, {

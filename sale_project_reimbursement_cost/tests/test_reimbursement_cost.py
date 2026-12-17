@@ -5,15 +5,23 @@ from odoo.tests import new_test_user, tagged
 from odoo.tests.common import users
 
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
-from odoo.addons.base.tests.common import DISABLED_MAIL_CONTEXT
+from odoo.addons.base.tests.common import DISABLED_MAIL_CREATE_CONTEXT
 
 
 @tagged("post_install", "-at_install")
 class TestReimbursementCost(AccountTestInvoicingCommon):
     @classmethod
+    def get_default_groups(cls):
+        return (
+            super().get_default_groups()
+            | cls.env.ref("sales_team.group_sale_manager")
+            | cls.env.ref("project.group_project_user")
+        )
+
+    @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.env = cls.env(context=dict(cls.env.context, **DISABLED_MAIL_CONTEXT))
+        cls.env = cls.env(context=dict(cls.env.context, **DISABLED_MAIL_CREATE_CONTEXT))
         cls.Task = cls.env["project.task"]
         cls.Product = cls.env["product.product"]
         cls.SaleOrder = cls.env["sale.order"]
@@ -25,14 +33,31 @@ class TestReimbursementCost(AccountTestInvoicingCommon):
             ",project.group_project_user"
             ",analytic.group_analytic_accounting",
         )
-        cls.service_task = cls.env.ref(
-            "sale_project_reimbursement_cost.product_service_task"
+        cls.service_task = cls.env["product.product"].create(
+            {
+                "name": "Service task",
+                "type": "service",
+                "uom_id": cls.env.ref("uom.product_uom_hour").id,
+                "service_tracking": "task_in_project",
+                "service_policy": "ordered_prepaid",
+            }
         )
-        cls.service_provision = cls.env.ref(
-            "sale_project_reimbursement_cost.product_provision"
+        cls.service_provision = cls.env["product.product"].create(
+            {
+                "name": "Provision",
+                "type": "service",
+                "uom_id": cls.env.ref("uom.product_uom_unit").id,
+            }
         )
-        cls.service_reimbursement = cls.env.ref(
-            "sale_project_reimbursement_cost.product_reimbursement"
+        cls.service_reimbursement = cls.env["product.product"].create(
+            {
+                "name": "Reimbursement",
+                "type": "service",
+                "uom_id": cls.env.ref("uom.product_uom_unit").id,
+                "service_policy": "delivered_manual",
+                "reinvoice_policy": "cost",
+                "provision_product_id": cls.service_provision.id,
+            }
         )
         cls.sale_order = cls.SaleOrder.create(
             {
