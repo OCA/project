@@ -1,0 +1,1 @@
+- Christopher Rogos ([glueckkanja AG](https://www.glueckkanja.com/))
