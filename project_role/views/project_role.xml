@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!--
+    Copyright 2018-2019 Brainbean Apps (https://brainbeanapps.com)
+    License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
+-->
+<odoo>
+    <record id="project_role_view_list" model="ir.ui.view">
+        <field name="name">project.role.view.list.project_role</field>
+        <field name="model">project.role</field>
+        <field name="inherit_id" ref="project.project_role_view_list" />
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="company_id" groups="base.group_multi_company" />
+            </field>
+            <field name="name" position="after">
+                <field name="parent_id" optional="show" />
+                <field name="complete_name" optional="hide" />
+            </field>
+        </field>
+    </record>
+    <record id="project_role_view_form" model="ir.ui.view">
+        <field name="name">project.role.view.form.project_role</field>
+        <field name="model">project.role</field>
+        <field name="inherit_id" ref="project.project_role_view_form" />
+        <field name="arch" type="xml">
+            <field name="name" position="before">
+                <field name="company_id" groups="base.group_multi_company" />
+                <field name="parent_id" />
+            </field>
+            <xpath expr="//sheet/group" position="after">
+                <group name="description">
+                    <field name="description" />
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="project_role_view_search" model="ir.ui.view">
+        <field name="name">project.role.view.search.project_role</field>
+        <field name="model">project.role</field>
+        <field name="inherit_id" ref="project.project_role_view_search" />
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="parent_id" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </field>
+        </field>
+    </record>
+</odoo>
