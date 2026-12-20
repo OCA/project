@@ -1,1 +1,2 @@
 - Miquel Pascual \<<mpascual@apsl.net>\>
+- Antoni Marroig \<<amarroig@apsl.net>\>
