@@ -41,7 +41,7 @@ class AccountAnalyticAccount(models.Model):
         return result
 
     def write(self, vals):
-        res = super(AccountAnalyticAccount, self).write(vals)
+        res = super().write(vals)
         if vals.get("parent_id"):
             for account in self.browse(self.get_child_accounts().keys()):
                 account._complete_wbs_code_calc()
@@ -183,13 +183,13 @@ class AccountAnalyticAccount(models.Model):
     def copy(self, default=None):
         if self.mapped("project_ids"):
             raise ValidationError(
-                _("Duplicate the project instead of the " "Analytic Account")
+                _("Duplicate the project instead of the Analytic Account")
             )
         default = {}
         default["code"] = self.env["ir.sequence"].next_by_code(
             "account.analytic.account.code"
         )
-        return super(AccountAnalyticAccount, self).copy(default)
+        return super().copy(default)
 
     @api.depends("code")
     def code_get(self):
