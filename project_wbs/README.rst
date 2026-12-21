@@ -118,6 +118,9 @@ Contributors
 - Deneroteam. <dhaval@deneroteam.com>
 - SerpentCS
   <`http://www.serpentcs.com\\> <http://www.serpentcs.com\>>`__
+- `APSL-Nagarro <https://apsl.tech>`__:
+
+  - Lansana Barry Sow <lbarry@apsl.net>
 
 Maintainers
 -----------

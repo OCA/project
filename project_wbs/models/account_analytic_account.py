@@ -5,7 +5,7 @@
 # Copyright 2017 Serpent Consulting Services Pvt. Ltd.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
@@ -44,17 +44,17 @@ class AccountAnalyticAccount(models.Model):
         res = super().write(vals)
         if vals.get("parent_id"):
             for account in self.browse(self.get_child_accounts().keys()):
-                account._complete_wbs_code_calc()
-                account._complete_wbs_name_calc()
+                account._compute_complete_wbs_code()
+                account._compute_complete_wbs_name()
         if "active" in vals:
             for account in self:
                 account.project_ids.filtered(
-                    lambda p: p.active != account.active
+                    lambda p, a=account: p.active != a.active
                 ).write({"active": account.active})
         return res
 
     @api.depends("code")
-    def _complete_wbs_code_calc(self):
+    def _compute_complete_wbs_code(self):
         for account in self:
             data = []
             acc = account
@@ -72,7 +72,7 @@ class AccountAnalyticAccount(models.Model):
             account.complete_wbs_code = data or ""
 
     @api.depends("name")
-    def _complete_wbs_name_calc(self):
+    def _compute_complete_wbs_name(self):
         for account in self:
             data = []
             acc = account
@@ -87,7 +87,7 @@ class AccountAnalyticAccount(models.Model):
                     data = data[0]
             account.complete_wbs_name = data or ""
 
-    def _wbs_indent_calc(self):
+    def _compute_wbs_indent(self):
         for account in self:
             data = []
             acc = account
@@ -106,7 +106,7 @@ class AccountAnalyticAccount(models.Model):
     @api.depends("account_class", "parent_id")
     def _compute_project_analytic_id(self):
         for analytic in self:
-            if analytic.parent_id.filtered(lambda l: l.account_class == "project"):
+            if analytic.parent_id.filtered(lambda acc: acc.account_class == "project"):
                 current = analytic.parent_id
             else:
                 current = analytic
@@ -128,10 +128,10 @@ class AccountAnalyticAccount(models.Model):
     def _default_user(self):
         return self.env.context.get("user_id", self.env.user)
 
-    wbs_indent = fields.Char(compute=_wbs_indent_calc, string="Level")
+    wbs_indent = fields.Char(compute="_compute_wbs_indent", string="WBS Level")
 
     complete_wbs_code = fields.Char(
-        compute=_complete_wbs_code_calc,
+        compute="_compute_complete_wbs_code",
         string="Full WBS Code",
         help="The full WBS code describes the full path of this component "
         "within the project WBS hierarchy",
@@ -139,19 +139,19 @@ class AccountAnalyticAccount(models.Model):
     )
     code = fields.Char(copy=False)
     complete_wbs_name = fields.Char(
-        compute=_complete_wbs_name_calc,
+        compute="_compute_complete_wbs_name",
         string="Full WBS path",
         help="Full path in the WBS hierarchy",
         store=True,
     )
     project_ids = fields.One2many(
         comodel_name="project.project",
-        inverse_name="analytic_account_id",
+        inverse_name="account_id",
         string="Projects",
     )
     project_analytic_id = fields.Many2one(
         "account.analytic.account",
-        compute=_compute_project_analytic_id,
+        compute="_compute_project_analytic_id",
         string="Root Analytic Account",
         store=True,
     )
@@ -159,9 +159,9 @@ class AccountAnalyticAccount(models.Model):
         "res.users",
         "Project Manager",
         tracking=True,
-        default=_default_user,
+        default=lambda self: self._default_user(),
     )
-    manager_id = fields.Many2one("res.users", "Manager", tracking=True)
+    manager_id = fields.Many2one("res.users", tracking=True)
 
     account_class = fields.Selection(
         [
@@ -176,22 +176,21 @@ class AccountAnalyticAccount(models.Model):
         "Work Breakdown Structure",
     )
     parent_id = fields.Many2one(
-        default=_default_parent, string="Parent Analytic Account"
+        default=lambda self: self._default_parent(), string="Parent Analytic Account"
     )
-    partner_id = fields.Many2one(default=_default_partner)
+    partner_id = fields.Many2one(default=lambda self: self._default_partner())
 
     def copy(self, default=None):
         if self.mapped("project_ids"):
             raise ValidationError(
-                _("Duplicate the project instead of the Analytic Account")
+                self.env._("Duplicate the project instead of the Analytic Account")
             )
-        default = {}
+        default = dict(default or {})
         default["code"] = self.env["ir.sequence"].next_by_code(
             "account.analytic.account.code"
         )
         return super().copy(default)
 
-    @api.depends("code")
     def code_get(self):
         res = []
         for account in self:
@@ -208,9 +207,8 @@ class AccountAnalyticAccount(models.Model):
             res.append((account.id, data))
         return res
 
-    @api.depends("name")
-    def name_get(self):
-        res = []
+    @api.depends("name", "code", "parent_id.name", "parent_id.code")
+    def _compute_display_name(self):
         for account in self:
             data = []
             acc = account
@@ -226,13 +224,9 @@ class AccountAnalyticAccount(models.Model):
             if res2 and res2[0][1]:
                 data = "[" + res2[0][1] + "] " + data
 
-            res.append((account.id, data))
-        return res
+            account.display_name = data
 
-    _sql_constraints = [
-        (
-            "analytic_unique_wbs_code",
-            "UNIQUE (complete_wbs_code)",
-            _("The full wbs code must be unique!"),
-        ),
-    ]
+    _analytic_unique_wbs_code = models.Constraint(
+        "UNIQUE (complete_wbs_code)",
+        "The full wbs code must be unique!",
+    )

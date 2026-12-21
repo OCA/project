@@ -1,12 +1,9 @@
 import logging
 
-from odoo.api import SUPERUSER_ID, Environment
-
 logger = logging.getLogger(__name__)
 
 
-def pre_init_hook(cr):
-    env = Environment(cr, SUPERUSER_ID, {})
+def pre_init_hook(env):
     # avoid crashing installation because of having same complete_wbs_code
     for aa in (
         env["account.analytic.account"]
@@ -18,12 +15,13 @@ def pre_init_hook(cr):
         )
     logger.info("Assigning default code to existing analytic accounts")
 
+    # The analytic account of a project is core's account_id from 18.0
     projects = (
         env["project.project"]
         .with_context(active_test=False)
-        .search([("analytic_account_id", "=", False)])
+        .search([("account_id", "=", False)])
     )
     projects._create_analytic_account()
-    projects.filtered(lambda p: not p.active).mapped("analytic_account_id").write(
+    projects.filtered(lambda p: not p.active).mapped("account_id").write(
         {"active": False}
     )
