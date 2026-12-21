@@ -5,7 +5,7 @@
 # Copyright 2017 Serpent Consulting Services Pvt. Ltd.
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl.html).
 
-from odoo import _, api, fields, models
+from odoo import api, fields, models
 
 
 class Project(models.Model):
@@ -14,10 +14,10 @@ class Project(models.Model):
 
     analytic_account_id = fields.Many2one(
         "account.analytic.account",
-        "Analytic Account",
-        required=True,
-        ondelete="restrict",
-        index=True,
+        "WBS Analytic Account",
+        related="account_id",
+        readonly=False,
+        store=True,
     )
 
     def _get_project_analytic_wbs(self):
@@ -57,33 +57,27 @@ class Project(models.Model):
             result.extend(ppid.keys())
         return result
 
-    @api.depends("name")
-    def name_get(self):
-        res = []
+    @api.depends(
+        "name",
+        "analytic_account_id.code",
+        "analytic_account_id.parent_id.name",
+        "analytic_account_id.parent_id.code",
+    )
+    def _compute_display_name(self):
+        res = super()._compute_display_name()
         for project_item in self:
-            data = []
-            proj = project_item
-
-            if proj and proj.name:
-                data.insert(0, proj.name)
-            else:
-                data.insert(0, "")  # pragma: no cover
-            acc = proj.analytic_account_id.parent_id
+            data = [project_item.name or ""]
+            acc = project_item.analytic_account_id.parent_id
             while acc:
-                if acc and acc.name:
-                    data.insert(0, acc.name)
-                else:
-                    data.insert(0, "")  # pragma: no cover
+                data.insert(0, acc.name or "")
                 acc = acc.parent_id
             data = "/".join(data)
             res2 = project_item.code_get()
             if res2 and res2[0][1]:
                 data = "[" + res2[0][1] + "] " + data
-
-            res.append((project_item.id, data))
+            project_item.display_name = data
         return res
 
-    @api.depends("analytic_account_id.code")
     def code_get(self):
         res = []
         for project_item in self:
@@ -133,21 +127,25 @@ class Project(models.Model):
     def _resolve_analytic_account_id_from_context(self):
         """
         Returns ID of parent analytic account based on the value of
-        'default_parent_id'
+        'default_wbs_parent_id'
         context key, or None if it cannot be resolved to a single
         account.analytic.account
         """
         context = self.env.context or {}
 
+        if isinstance(context.get("default_wbs_parent_id"), int):
+            return context["default_wbs_parent_id"]
         if isinstance(context.get("default_parent_id"), int):
             return context["default_parent_id"]
         return None
 
     def prepare_analytics_vals(self, vals):
+        project_plan, _other_plans = self.env["account.analytic.plan"]._get_all_plans()
         analytic_vals = {
-            "name": vals.get("name", _("Unknown Analytic Account")),
-            "company_id": vals.get("company_id", self.env.company.id),
+            "name": vals.get("name", self.env._("Unknown Analytic Account")),
+            "company_id": vals.get("company_id", False),
             "partner_id": vals.get("partner_id"),
+            "plan_id": project_plan.id,
             "active": True,
         }
         code = vals.get("code", False)
@@ -157,10 +155,11 @@ class Project(models.Model):
 
     def update_project_from_analytic_vals(self, vals):
         new_vals = vals
-        if "parent_id" in vals and not vals["parent_id"]:
+        if "wbs_parent_id" in vals and not vals["wbs_parent_id"]:
             # it means it comes from a form
             parent = self.env["account.analytic.account"].browse(
-                self._context.get("default_parent_id", False)
+                self.env.context.get("default_wbs_parent_id")
+                or self.env.context.get("default_parent_id", False)
             )
             if parent:
                 account_analytic = self.env["account.analytic.account"].browse(
@@ -168,7 +167,7 @@ class Project(models.Model):
                 )
                 new_vals.update(
                     {
-                        "parent_id": parent.id,
+                        "wbs_parent_id": parent.id,
                         "code": account_analytic.code,
                         "project_analytic_id": parent.project_analytic_id.id,
                         "account_class": parent.account_class,
@@ -176,11 +175,11 @@ class Project(models.Model):
                 )
         return new_vals
 
-    parent_id = fields.Many2one(
+    wbs_parent_id = fields.Many2one(
         related="analytic_account_id.parent_id",
         readonly=False,
     )
-    child_ids = fields.One2many(
+    wbs_child_ids = fields.One2many(
         related="analytic_account_id.child_ids",
         readonly=False,
     )
@@ -217,17 +216,17 @@ class Project(models.Model):
         readonly=False,
     )
 
-    @api.model
-    def create(self, vals):
-        analytic_vals = self.prepare_analytics_vals(vals)
-        if "analytic_account_id" not in vals:
-            aa = self.env["account.analytic.account"].create(analytic_vals)
-            vals.update({"analytic_account_id": aa.id})
-            if not vals.get("code"):
-                vals.update({"code": aa.code})
-            vals = self.update_project_from_analytic_vals(vals)
-        res = super().create(vals)
-        return res
+    @api.model_create_multi
+    def create(self, vals_list):
+        for vals in vals_list:
+            analytic_vals = self.prepare_analytics_vals(vals)
+            if "analytic_account_id" not in vals and "account_id" not in vals:
+                aa = self.env["account.analytic.account"].create(analytic_vals)
+                vals.update({"analytic_account_id": aa.id})
+                if not vals.get("code"):
+                    vals.update({"code": aa.code})
+                self.update_project_from_analytic_vals(vals)
+        return super().create(vals_list)
 
     @api.model
     def action_open_child_view(self, act_window):
@@ -243,7 +242,7 @@ class Project(models.Model):
         for child_project_id in child_project_ids:
             project_ids.append(child_project_id.id)
         res["context"] = {
-            "default_parent_id": (
+            "default_wbs_parent_id": (
                 self.analytic_account_id and self.analytic_account_id.id or False
             ),
             "default_partner_id": (self.partner_id and self.partner_id.id or False),
@@ -276,20 +275,18 @@ class Project(models.Model):
                 [("analytic_account_id", "=", self.analytic_account_id.parent_id.id)]
             ):
                 analytic_account_ids.append(parent_project_id.id)
-        if analytic_account_ids:
-            domain.append(("id", "in", analytic_account_ids))
-            res.update({"domain": domain, "nodestroy": False})
-        res["display_name"] = self.name
+        domain.append(("id", "in", analytic_account_ids))
+        res.update({"display_name": self.name, "domain": domain, "nodestroy": False})
         return res
 
     def write(self, vals):
         res = super().write(vals)
-        if "parent_id" in vals:
+        if "wbs_parent_id" in vals:
             for account in self.env["account.analytic.account"].browse(
                 self.analytic_account_id.get_child_accounts().keys()
             ):
-                account._complete_wbs_code_calc()
-                account._complete_wbs_name_calc()
+                account._compute_complete_wbs_code()
+                account._compute_complete_wbs_name()
         if "active" in vals and vals["active"]:
             for project in self.filtered(lambda p: not p.analytic_account_id.active):
                 project.analytic_account_id.active = True
@@ -315,19 +312,18 @@ class Project(models.Model):
                 [("analytic_account_id", "=", self.analytic_account_id.parent_id.id)]
             ):
                 analytic_account_ids.append(parent_project_id.id)
-        if analytic_account_ids:
-            domain.append(("id", "in", analytic_account_ids))
-            res.update({"domain": domain, "nodestroy": False})
+        domain.append(("id", "in", analytic_account_ids))
+        res.update({"display_name": self.name, "domain": domain, "nodestroy": False})
         return res
 
-    @api.onchange("parent_id")
+    @api.onchange("wbs_parent_id")
     def on_change_parent(self):
         self.analytic_account_id._onchange_parent_id()
 
     def action_open_view_project_form(self):
         view = {
-            "name": _("Details"),
-            "view_mode": "form,tree,kanban",
+            "name": self.env._("Details"),
+            "view_mode": "form,list,kanban",
             "res_model": "project.project",
             "view_id": False,
             "type": "ir.actions.act_window",

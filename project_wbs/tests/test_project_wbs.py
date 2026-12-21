@@ -22,7 +22,7 @@ class TestProjectWbs(common.TransactionCase):
             {
                 "name": "Test project son",
                 "code": "01",
-                "parent_id": self.parent_account.id,
+                "wbs_parent_id": self.parent_account.id,
             }
         )
         self.son_account = self.project_son.analytic_account_id
@@ -30,7 +30,7 @@ class TestProjectWbs(common.TransactionCase):
             {
                 "name": "Test project grand son",
                 "code": "02",
-                "parent_id": self.son_account.id,
+                "wbs_parent_id": self.son_account.id,
             }
         )
         self.grand_son_account = self.project_grand_son.analytic_account_id
@@ -38,18 +38,30 @@ class TestProjectWbs(common.TransactionCase):
             {"name": "Test project 2", "code": "03"}
         )
         self.account2 = self.project2.analytic_account_id
+        default_plan = self.env["account.analytic.plan"].search([], limit=1)
 
         self.analytic_account = self.env["account.analytic.account"].create(
             {
                 "name": "Test analytic account",
+                "plan_id": default_plan.id,
             }
         )
 
     def test_get_name_and_code(self):
         project = self.project_project.create({"name": "Project", "code": "1001"})
-        project.name_get()
-        project_account = self.project.analytic_account_id
-        project_account.name_get()
+        self.assertEqual(project.display_name, "[1001] Project")
+        # Other modules, like project_sequence, can change the account name
+        account = project.analytic_account_id
+        self.assertEqual(account.display_name, f"[1001] {account.name}")
+        parent_name = self.son_account.parent_id.name
+        self.assertEqual(
+            self.project_son.display_name,
+            f"[0001/01] {parent_name}/{self.project_son.name}",
+        )
+        self.assertEqual(
+            self.son_account.display_name,
+            f"[0001 / 01] {parent_name}/{self.son_account.name}",
+        )
 
     def test_get_project_wbs(self):
         accounts = self.project._get_project_wbs()
@@ -75,14 +87,18 @@ class TestProjectWbs(common.TransactionCase):
 
     def test_view_context(self):
         res = self.project_project.with_context(
-            default_parent_id=self.project.id
+            default_wbs_parent_id=self.project.analytic_account_id.id
         )._resolve_analytic_account_id_from_context()
-        self.assertEqual(res, self.project.id, "Wrong Parent Project from context")
+        self.assertEqual(
+            res,
+            self.project.analytic_account_id.id,
+            "Wrong Parent Project from context",
+        )
         res = self.project_project._resolve_analytic_account_id_from_context()
         self.assertEqual(res, None, "Should not be anything in context")
 
     def test_indent_calc(self):
-        self.son_account._wbs_indent_calc()
+        self.son_account._compute_wbs_indent()
         self.assertEqual(self.son_account.wbs_indent, ">", "Wrong Indent")
 
     def test_open_window(self):
@@ -110,7 +126,7 @@ class TestProjectWbs(common.TransactionCase):
         self.assertEqual(res["res_id"], self.project.id, "Wrong project form view")
 
     def test_onchange_parent(self):
-        self.project2.write({"parent_id": self.parent_account.id})
+        self.project2.write({"wbs_parent_id": self.parent_account.id})
         self.project2.on_change_parent()
         child_in = self.project2 in self.project.project_child_complete_ids
         self.assertTrue(child_in, "Child not added")
