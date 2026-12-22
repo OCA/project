@@ -1,0 +1,4 @@
+- Odoo S.A.
+- [Tecnativa](https://www.tecnativa.com):
+  - Pedro M. Baeza
+  - Andrii Kompaniiets
