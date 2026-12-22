@@ -1,9 +1,12 @@
+from odoo import Command
 from odoo.exceptions import ValidationError
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestParentChildBlock(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -22,10 +25,18 @@ class TestParentChildBlock(BaseCommon):
         )
 
         cls.stage_pending = cls.env["project.task.type"].create(
-            {"name": "a", "project_ids": [(4, cls.test_project.id)], "fold": False}
+            {
+                "name": "a",
+                "project_ids": [Command.link(cls.test_project.id)],
+                "fold": False,
+            }
         )
         cls.stage_done = cls.env["project.task.type"].create(
-            {"name": "b", "project_ids": [(4, cls.test_project.id)], "fold": True}
+            {
+                "name": "b",
+                "project_ids": [Command.link(cls.test_project.id)],
+                "fold": True,
+            }
         )
         cls.child_task.parent_id = cls.parent_task
         cls.parent_task.stage_id = cls.stage_pending
