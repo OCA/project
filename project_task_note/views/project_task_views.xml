@@ -11,9 +11,7 @@
         <field name="inherit_id" ref="project.view_task_form2" />
         <field name="arch" type="xml">
             <field name="description" position="after">
-                <div
-                    class="o_horizontal_separator mt-4 mb-3 text-uppercase fw-bolder small"
-                >Internal Notes</div>
+                <separator string="Internal Notes" />
                 <field
                     name="notes"
                     nolabel="1"
