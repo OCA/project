@@ -6,6 +6,8 @@ from odoo.addons.base.tests.common import BaseCommon
 
 
 class TestParentDueAuto(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -98,4 +100,42 @@ class TestParentDueAuto(BaseCommon):
         self.task_3.date_deadline = self.date_5
         self.assertEqual(self.task_1.date_deadline, self.date_1)
         self.task_2.state = "1_done"
+        self.assertEqual(self.task_1.date_deadline, self.date_5)
+
+    def test_create_without_deadline_does_not_update_parent(self):
+        self.env["project.task"].create(
+            {
+                "name": "Child without deadline",
+                "project_id": self.test_project.id,
+                "parent_id": self.task_1.id,
+            }
+        )
+        self.assertFalse(self.task_1.date_deadline)
+
+    def test_write_unrelated_field_does_not_update_parent(self):
+        self.task_2.write({"date_deadline": self.date_5})
+        self.task_2.write({"name": "Renamed child"})
+        self.assertEqual(self.task_1.date_deadline, self.date_5)
+
+    def test_task_without_parent_is_unchanged(self):
+        self.task_3.write({"date_deadline": self.date_7})
+        self.assertEqual(self.task_3.date_deadline, self.date_7)
+
+    def test_parent_deadline_unchanged_when_already_minimum(self):
+        self.task_2.write({"date_deadline": self.date_5})
+        self.task_3.parent_id = self.task_1
+        self.task_3.write({"date_deadline": self.date_5})
+        self.assertEqual(self.task_1.date_deadline, self.date_5)
+
+    def test_all_open_children_without_deadline_keeps_parent(self):
+        self.task_2.write({"date_deadline": self.date_5})
+        self.task_2.date_deadline = False
+        self.assertEqual(self.task_1.date_deadline, self.date_5)
+
+    def test_all_children_closed_keeps_parent_deadline(self):
+        self.task_2.date_deadline = self.date_1
+        self.task_3.parent_id = self.task_1
+        self.task_3.date_deadline = self.date_5
+        self.task_2.state = "1_done"
+        self.task_3.state = "1_done"
         self.assertEqual(self.task_1.date_deadline, self.date_5)
