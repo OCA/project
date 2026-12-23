@@ -10,17 +10,20 @@ class ProjectTask(models.Model):
 
     @api.depends("name")
     def _compute_display_name(self):
-        super()._compute_display_name()
+        res = super()._compute_display_name()
         for task in self:
             if not task.id:
                 continue
             task.display_name = f"[{task.id}] {task.display_name}"
+        return res
 
     @api.model
-    def name_search(self, name="", args=None, operator="ilike", limit=100):
-        args = args or []
-        domain = Domain.AND(
-            [args, ["|", ("name", operator, name), ("id", operator, name)]]
+    def name_search(self, name="", domain=None, operator="ilike", limit=100):
+        search_domain = Domain.AND(
+            [
+                domain or [],
+                ["|", ("name", operator, name), ("id", operator, name)],
+            ]
         )
-        records = self.search(domain, limit=limit)
+        records = self.search(search_domain, limit=limit)
         return [(rec.id, rec.display_name or "") for rec in records]
