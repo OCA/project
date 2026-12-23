@@ -118,6 +118,10 @@ Contributors
 
   - Bhavesh Heliconia
 
+- `Noviat <https://www.noviat.com/>`__
+
+  - Jérémy Didderen
+
 Maintainers
 -----------
 
