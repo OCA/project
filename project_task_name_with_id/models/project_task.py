@@ -19,11 +19,13 @@ class ProjectTask(models.Model):
 
     @api.model
     def name_search(self, name="", domain=None, operator="ilike", limit=100):
-        search_domain = Domain.AND(
-            [
-                domain or [],
-                ["|", ("name", operator, name), ("id", operator, name)],
-            ]
+        # Search on display_name so the search fields of other modules (like a
+        # task key) are kept, and also match on the ID
+        negative = operator.startswith("not ") or operator == "!="
+        combine = Domain.AND if negative else Domain.OR
+        name_domain = combine(
+            [[("display_name", operator, name)], [("id", operator, name)]]
         )
+        search_domain = Domain.AND([domain or [], name_domain])
         records = self.search(search_domain, limit=limit)
         return [(rec.id, rec.display_name or "") for rec in records]
