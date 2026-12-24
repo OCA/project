@@ -57,17 +57,18 @@ class TestProjectType(BaseCommon):
         self.assertEqual(project.task_ids.copy().type_id, self.cat)
 
     def test_type_on_forms(self):
-        project_form = Form(self.env["project.project"], "project.edit_project")
-        project_form.name = "Typed project"
+        project = self.env["project.project"].create({"name": "Typed project"})
+        # The form is not saved, as other modules may add required fields to it
+        project_form = Form(project, "project.edit_project")
         project_form.type_id = self.cat
-        project = project_form.save()
-        self.assertEqual(project.type_id, self.cat)
+        self.assertEqual(project_form.type_id, self.cat)
         self.cat2.task_ok = True
-        task_form = Form(self.env["project.task"], "project.view_task_form2")
-        task_form.name = "Typed task"
-        task_form.project_id = project
-        task_form.type_id = self.cat2
-        self.assertEqual(task_form.save().type_id, self.cat2)
+        task = self.env["project.task"].create(
+            {"name": "Typed task", "project_id": project.id}
+        )
+        with Form(task, "project.view_task_form2") as task_form:
+            task_form.type_id = self.cat2
+        self.assertEqual(task.type_id, self.cat2)
 
     def test_access_project_user(self):
         project_type = self.cat.with_user(self.project_user)
