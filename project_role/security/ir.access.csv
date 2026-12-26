@@ -1,0 +1,7 @@
+id,name,model_id,group_id/id,operation,domain
+access_project_role_assignee,project.role,project.role,base.group_user,r,
+access_project_role_manager,project.role,project.role,base.group_system,crud,
+project_role_comp_rule,Project Role multi-company,project.role,,crud,"[('company_id', 'in', company_ids + [False])]"
+access_project_assignment_assignee,project.assignment,project.assignment,base.group_user,r,
+access_project_assignment_manager,project.assignment,project.assignment,project.group_project_manager,crud,
+project_assignment_comp_rule,Project Assignment multi-company,project.assignment,,crud,"[('company_id', 'in', company_ids + [False])]"
