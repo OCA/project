@@ -1,0 +1,15 @@
+<odoo>
+    <!-- Odoo's list actions filter on display_in_project, which hides subtasks. -->
+    <record id="project.action_view_all_task" model="ir.actions.act_window">
+        <field name="domain">[]</field>
+    </record>
+    <record id="project.action_view_task" model="ir.actions.act_window">
+        <field name="domain">[('project_id', '!=', False)]</field>
+    </record>
+    <record
+        id="project.act_project_project_2_project_task_all"
+        model="ir.actions.act_window"
+    >
+        <field name="domain">[('project_id', '=', active_id)]</field>
+    </record>
+</odoo>
