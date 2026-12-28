@@ -3,4 +3,4 @@
 
 
 def post_init_hook(env):
-    env["project.project"]._set_default_project_key()
+    env["project.project"].with_context(active_test=False)._set_default_project_key()
