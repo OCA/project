@@ -90,7 +90,10 @@
                 <field name="key" />
             </templates>
             <xpath expr="//t[@t-name='card']//field[@name='name']" position="before">
-                <a t-att-href="record.url.raw_value" class="me-1">
+                <a
+                    t-att-href="record.url.raw_value"
+                    class="me-1 text-nowrap flex-shrink-0"
+                >
                     <field name="key" />
                 </a>
             </xpath>
