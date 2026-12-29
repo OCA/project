@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates xml:space="preserve">
+    <t t-name="project_dashboard.ProjectDashboard">
+        <div class="o_project_dashboard h-100 overflow-auto">
+            <!-- t-key is needed to reload the Dashboard tab when switching between projects. -->
+            <ProjectRightSidePanel
+                t-key="this.props.record.resId"
+                context="this.context"
+            />
+        </div>
+    </t>
+</templates>

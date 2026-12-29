@@ -1,0 +1,29 @@
+.o_rightpanel {
+    @include media-breakpoint-down(lg) {
+        flex-basis: auto;
+        min-width: auto;
+        max-width: none;
+        border: 0;
+    }
+
+    .o_rightpanel_section {
+        tr th:not(:first-child) {
+            width: 20%;
+        }
+    }
+
+    .o_rightpanel_data_table {
+        --#{$prefix}border-style: dashed;
+
+        th,
+        td {
+            &:first-child {
+                padding-left: map-get($spacers, 3);
+            }
+
+            &:last-child {
+                padding-right: map-get($spacers, 3);
+            }
+        }
+    }
+}

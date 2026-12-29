@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2026 Tecnativa
+     License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). -->
+<odoo>
+    <record id="project_form_dashboard_tab" model="ir.ui.view">
+        <field name="name">project.project.form.dashboard</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project" />
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page
+                    name="dashboard"
+                    string="Dashboard"
+                    invisible="not id"
+                    groups="project.group_project_user"
+                >
+                    <widget name="project_dashboard" />
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
