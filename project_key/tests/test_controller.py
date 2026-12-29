@@ -47,3 +47,20 @@ class TestController(HttpTestCommon):
         response = self.url_open("/tasks/" + self.task11.key)
         self.assertEqual(response.status_code, 200)
         self.assertIn(f"/my/tasks/{self.task11.id}", response.url)
+
+    def test_portal_key_readable(self):
+        Task = self.env["project.task"].with_user(self.user_portal)
+        self.assertIn("key", Task.TASK_PORTAL_READABLE_FIELDS)
+
+    def test_portal_search_by_key(self):
+        self.env["project.collaborator"].sudo().create(
+            {
+                "project_id": self.project_1.id,
+                "partner_id": self.user_portal.partner_id.id,
+            }
+        )
+        self.authenticate(self.user_portal.login, self.user_portal.login)
+        response = self.url_open(f"/my/tasks?search_in=key&search={self.task11.key}")
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(self.task11.key, response.text)
+        self.assertNotIn(self.task12.key, response.text)

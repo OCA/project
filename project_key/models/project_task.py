@@ -14,6 +14,10 @@ class Task(models.Model):
 
     url = fields.Char(string="URL", compute="_compute_task_url")
 
+    @property
+    def TASK_PORTAL_READABLE_FIELDS(self):
+        return super().TASK_PORTAL_READABLE_FIELDS | {"key"}
+
     _task_key_unique = models.Constraint(
         "UNIQUE(key)",
         "Task key must be unique!",
