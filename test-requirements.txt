@@ -1,0 +1,1 @@
+odoo-addon-project-dashboard @ git+https://github.com/OCA/project.git@refs/pull/1917/head#subdirectory=project_dashboard
