@@ -129,7 +129,7 @@ class BaseForecastRoleTest(TransactionCase):
             {
                 "company_id": 1,
                 "type": "forecast",
-                "forecast_role_id": 1,
+                "forecast_role_id": cls.role_developer.id,
                 "date_from": date.today(),
                 "date_to": date.today() + relativedelta(day=1),
                 "consolidated_forecast": 10.0,
@@ -144,7 +144,7 @@ class BaseForecastRoleTest(TransactionCase):
             {
                 "company_id": 1,
                 "type": "forecast",
-                "forecast_role_id": 2,
+                "forecast_role_id": cls.role_consultant.id,
                 "date_from": date.today(),
                 "date_to": date.today() + relativedelta(day=1),
                 "consolidated_forecast": 20.0,
@@ -158,7 +158,7 @@ class BaseForecastRoleTest(TransactionCase):
             {
                 "company_id": 1,
                 "type": "forecast",
-                "forecast_role_id": 3,
+                "forecast_role_id": cls.role_pm.id,
                 "date_from": date.today(),
                 "date_to": date.today() + relativedelta(day=1),
                 "consolidated_forecast": 10.0,
@@ -504,6 +504,50 @@ class TestForecastRoleEmployee(BaseForecastRoleTest):
             23.0 * 8,
             "Consultant March hours must be restored after global leave is deleted",
         )
+
+    @freeze_time("2022-01-05 12:00:00")  # Wednesday — mid-week start triggers the bug
+    def test_capacity_line_exact_hours_weekly_granularity(self):
+        """Full Mon-Sun weeks must yield exactly 40 h with weekly granularity."""
+        self.env.company.write(
+            {
+                "forecast_line_granularity": "week",
+                "forecast_line_horizon": 6,  # months
+            }
+        )
+        self.dev_employee_forecast_role._update_forecast_lines()
+        self.env.flush_all()
+
+        lines = self.ForecastLine.search(
+            [
+                ("employee_id", "=", self.employee_dev.id),
+                ("forecast_role_id", "=", self.role_developer.id),
+                ("res_model", "=", self.role_model),
+            ],
+            order="date_from",
+        )
+        # today=Jan5 (Wed): first line Jan3-9 is partial (only Jan5-7 worked).
+        # horizon end = Jan5+6months-1day = Jul4 (Mon): last line Jul4-10 is
+        # also partial (only Jul4 within horizon, date_to extends to Jul10).
+        # Check only lines fully within both boundaries.
+        second_week_start = date(2022, 1, 10)
+        horizon_date_end = date(2022, 7, 4)
+        full_week_lines = lines.filtered(
+            lambda ln: ln.date_from.weekday() == 0
+            and ln.date_to.weekday() == 6
+            and ln.date_from >= second_week_start
+            and ln.date_from < horizon_date_end
+        )
+        self.assertTrue(
+            len(full_week_lines) >= 1,
+            "Expected at least one complete Mon-Sun week line",
+        )
+        for line in full_week_lines:
+            self.assertEqual(
+                line.forecast_hours,
+                40.0,
+                f"Week {line.date_from}-{line.date_to}: "
+                f"got {line.forecast_hours:.4f} h, expected 40.0 h",
+            )
 
     @freeze_time("2022-01-01 12:00:00")
     def test_calendar_leave_update_on_empty_recordset(self):
