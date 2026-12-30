@@ -1,2 +1,3 @@
 - Alexandre Fayolle \<alexandre.fayolle@camptocamp.com\>
 - Maksym Yankin \<maksym.yankin@camptocamp.com\>
+- Quim Rebull \<quim.rebull@coopdevs.org\>

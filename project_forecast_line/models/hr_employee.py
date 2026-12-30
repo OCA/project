@@ -139,9 +139,19 @@ class HrEmployeeForecastRole(models.Model):
             resource = rec.employee_id.resource_id
             calendar = resource.calendar_id
 
-            forecast = ForecastLine._number_of_hours(
-                date_start, date_end, resource, calendar, force_granularity=True
-            )
+            if leave_date_start is not None or leave_date_to is not None:
+                # Called from a leave change: force_granularity expands the
+                # narrow leave window to the full period so the period line
+                # gets the correct total (e.g. whole April, not just 3 days).
+                forecast = ForecastLine._number_of_hours(
+                    date_start, date_end, resource, calendar, force_granularity=True
+                )
+            else:
+                # Direct capacity update: exact dates give ratio=1.0 in
+                # _split_per_period, fixing the ~40:37 rounding artefact.
+                forecast = ForecastLine._number_of_hours(
+                    date_start, date_end + relativedelta(days=1), resource, calendar
+                )
             forecast_lines = ForecastLine.search(
                 [
                     ("res_model", "=", self._name),
