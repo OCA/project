@@ -90,6 +90,17 @@ class TestProjectTaskDefaultUser(TransactionCase):
         )
         self.assertFalse(set(task.user_ids.ids) & {self.user1.id, self.user2.id})
 
+    def test_stage_change_without_any_default(self):
+        task = self.env["project.task"].create(
+            {
+                "name": "Task Without Default",
+                "project_id": self.project_without_default.id,
+                "user_ids": [Command.set(self.user1.ids)],
+            }
+        )
+        task.stage_id = self.stage_without_default
+        self.assertEqual(task.user_ids, self.user1)
+
     def test_stage_change_with_default(self):
         task = self.env["project.task"].create(
             {
@@ -152,7 +163,12 @@ class TestProjectTaskDefaultUser(TransactionCase):
             {
                 "privacy_visibility": "portal",
                 "collaborator_ids": [
-                    Command.create({"partner_id": portal_user.partner_id.id})
+                    Command.create(
+                        {
+                            "partner_id": portal_user.partner_id.id,
+                            "access_mode": "advanced_edit",
+                        }
+                    )
                 ],
             }
         )
@@ -165,6 +181,7 @@ class TestProjectTaskDefaultUser(TransactionCase):
             .with_context(default_project_id=self.project_with_default.id)
             .create({"name": "Portal task", "stage_id": self.stage_without_default.id})
         )
-        self.assertEqual(task.user_ids.ids, [self.user1.id])
+        # Portal users cannot read internal users, so check the assignees in sudo
+        self.assertEqual(task.sudo().user_ids, self.user1)
         task.stage_id = self.stage_with_default
-        self.assertEqual(task.user_ids.ids, [self.user2.id])
+        self.assertEqual(task.sudo().user_ids, self.user2)
