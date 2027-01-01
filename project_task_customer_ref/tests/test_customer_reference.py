@@ -77,6 +77,64 @@ class TestCustomerReference(ProjectReferenceCommon):
         self.order.write({"note": "Some note"})
         self.assertEqual(task.customer_reference, "KEEP")
 
+    def test_so_write_same_ref_as_task(self):
+        """Writing the ref that the task already has keeps both in sync."""
+        task = self._make_task(customer_reference="SAME")
+        self.order.client_order_ref = "SAME"
+        self.assertEqual(task.customer_reference, "SAME")
+        self.assertEqual(self.order.client_order_ref, "SAME")
+
+    # ------------------------------------------------------------------
+    # Task without SO
+    # ------------------------------------------------------------------
+
+    def test_task_without_so_keeps_own_ref(self):
+        """A task without an SO stores its ref and leaves other SOs alone."""
+        project = self.env["project.project"].create({"name": "Internal Project"})
+        task = self._make_task(project_id=project.id, customer_reference="REF-A")
+        self.assertFalse(task.sale_order_id)
+        self.assertEqual(task.customer_reference, "REF-A")
+        task.customer_reference = "REF-B"
+        self.assertEqual(task.customer_reference, "REF-B")
+        self.assertFalse(self.order.client_order_ref)
+
+    # ------------------------------------------------------------------
+    # SO created from a task
+    # ------------------------------------------------------------------
+
+    def _create_so_from_task(self, **kwargs):
+        """Create an SO the way the "Create Sales Order" task action does."""
+        project = self.env["project.project"].create(
+            {"name": "Billable Project", "allow_billable": True}
+        )
+        task = self._make_task(
+            project_id=project.id,
+            partner_id=self.partner.id,
+            customer_reference="TASK-REF",
+        )
+        vals = {
+            "partner_id": self.partner.id,
+            "order_line": [
+                (0, 0, {"product_id": self.service_product.id, "product_uom_qty": 1})
+            ],
+        }
+        vals.update(kwargs)
+        order = (
+            self.env["sale.order"].with_context(create_for_task_id=task.id).create(vals)
+        )
+        return task, order
+
+    def test_so_created_from_task_copies_ref(self):
+        """An SO created from a task takes the task's customer_reference."""
+        task, order = self._create_so_from_task()
+        self.assertEqual(task.sale_order_id, order)
+        self.assertEqual(order.client_order_ref, "TASK-REF")
+
+    def test_so_created_from_task_keeps_given_ref(self):
+        """A ref entered on the new SO is not replaced by the task's ref."""
+        _task, order = self._create_so_from_task(client_order_ref="SO-REF")
+        self.assertEqual(order.client_order_ref, "SO-REF")
+
     # ------------------------------------------------------------------
     # No infinite loop
     # ------------------------------------------------------------------
